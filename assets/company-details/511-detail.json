@@ -1,0 +1,217 @@
+{
+  "company_id": "511",
+  "company_info": {
+    "name": "中芯国际（深圳）",
+    "english_name": "SMIC (Shenzhen) Co., Ltd.",
+    "industry": "半导体制造业",
+    "location": "中国广东省深圳市",
+    "business_scope": "集成电路制造、晶圆代工、芯片封装测试",
+    "company_type": "外商独资企业（中芯国际全资子公司）",
+    "market_value": "母公司中芯国际总市值约6753亿元人民币",
+    "stock_price": "母公司中芯国际A股股价约84.56元",
+    "established_date": "2008年",
+    "founder": "中芯国际集成电路制造有限公司",
+    "global_presence": "中芯国际在华南地区的重要生产基地",
+    "patents": "拥有40纳米至28纳米成熟制程技术",
+    "rd_investment": "与集团共享研发资源",
+    "description": "成立于2008年，是中芯国际在深圳设立的全资子公司，专注于半导体晶圆代工业务，覆盖40纳米至28纳米成熟制程技术。拥有8英寸和12英寸晶圆厂，主要服务于消费电子、物联网、汽车电子等领域，客户包括国内外知名半导体设计公司。"
+  },
+  "timeline_tracking": [
+    {
+      "date": "2020年12月18日",
+      "content": "美国商务部将中芯国际正式列入'实体清单'，以'防范军事最终用途风险'为由，要求美企向中芯国际出口特定技术需申请许可。深圳子公司作为集团成员，其设备进口和技术合作首次受到系统性限制。",
+      "sources": [
+        {
+          "title": "美国将中芯国际列入实体清单",
+          "url": "https://www.bis.doc.gov/index.php/documents/about-bis/newsroom/press-releases/2695-2020-12-18-bis-press-release-entity-list-additions/file",
+          "source": "美国商务部"
+        },
+        {
+          "title": "中芯国际回应被列入实体清单：与中国军方无关",
+          "url": "https://finance.sina.com.cn/tech/2020-12-19/doc-iiznezxs896234.shtml",
+          "source": "新浪财经"
+        }
+      ]
+    },
+    {
+      "date": "2020年9月25日",
+      "content": "美国商务部初步将中芯国际列入出口管制观察名单，要求美国企业向中芯国际出口特定技术需要申请许可证。这是美国首次对中芯国际实施技术限制措施。",
+      "sources": [
+        {
+          "title": "美国限制对中芯国际出口技术",
+          "url": "https://www.reuters.com/technology/us-restricts-tech-exports-chinas-smic-2020-09-25/",
+          "source": "路透社"
+        }
+      ]
+    },
+    {
+      "date": "2022年10月7日",
+      "content": "美国商务部进一步收紧对华半导体出口管制，禁止14纳米及以下先进制程设备出口，中芯国际的先进制程研发受到严重影响。",
+      "sources": [
+        {
+          "title": "美国升级半导体出口管制",
+          "url": "https://www.bis.doc.gov/index.php/policy-guidance/country-guidance/semiconductor-manufacturing-controls",
+          "source": "美国商务部工业与安全局"
+        }
+      ]
+    }
+  ],
+  "risk_factors": [
+    {
+      "type": "tech-dependency",
+      "title": "技术依赖风险",
+      "level": "high",
+      "details": [
+        {
+          "title": "关键技术依赖",
+          "description": "中芯国际（深圳）在核心技术方面可能依赖美国或西方国家的技术供应链。"
+        },
+        {
+          "title": "设备供应链风险",
+          "description": "关键生产设备和原材料可能受到出口管制影响。"
+        }
+      ]
+    },
+    {
+      "type": "supply-chain",
+      "title": "供应链风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "上游供应商风险",
+          "description": "关键供应商可能因制裁措施而中断供货。"
+        },
+        {
+          "title": "国际供应链中断",
+          "description": "全球供应链可能因地缘政治因素受到影响。"
+        }
+      ]
+    },
+    {
+      "type": "market-access",
+      "title": "市场准入风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "海外市场限制",
+          "description": "可能面临海外市场准入限制，影响国际业务拓展。"
+        },
+        {
+          "title": "技术标准壁垒",
+          "description": "国际技术标准可能对中国企业设置更高门槛。"
+        }
+      ]
+    },
+    {
+      "type": "legal-compliance",
+      "title": "法律合规风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "出口管制合规",
+          "description": "需要确保业务活动符合各国出口管制法规要求。"
+        },
+        {
+          "title": "数据安全合规",
+          "description": "需要遵守各国数据保护和网络安全法律法规。"
+        }
+      ]
+    }
+  ],
+  "legal_basis": [
+    {
+      "category": "entity-list",
+      "title": "实体清单机制",
+      "summary": "美国商务部工业与安全局(BIS)管理的出口管制清单，限制美国企业向清单实体出口、再出口或转让受管制物项。",
+      "details": {
+        "legal_framework": "《出口管理条例》(EAR)第744.11条",
+        "implementation": "需要获得BIS许可证才能出口受管制物项，许可证申请采用推定拒绝政策",
+        "scope": "涵盖美国原产物项、含有超过最低限度美国成分的外国产品、使用美国技术或软件的直接产品",
+        "penalties": "违规可能面临刑事起诉、民事罚款、出口特权撤销等处罚",
+        "impact_assessment": "对中国高科技企业的技术获取和国际合作造成重大影响"
+      }
+    },
+    {
+      "category": "similar-cases",
+      "title": "类似案例",
+      "summary": "其他中国科技企业面临的制裁情况。",
+      "cases": [
+        {
+          "company": "华为技术有限公司",
+          "date": "2019年",
+          "action": "被列入实体清单，限制其获取美国技术和零部件",
+          "impact": "对全球5G发展和中美科技竞争产生深远影响"
+        },
+        {
+          "company": "中芯国际",
+          "date": "2020年",
+          "action": "被列入实体清单，限制其获取10nm及以下先进芯片生产技术",
+          "impact": "直接影响了中国半导体制造业的发展进程"
+        }
+      ]
+    }
+  ],
+  "risk_score": {
+    "total_score": 290,
+    "risk_level": "high",
+    "components": {
+      "external_risk": {
+        "score": 75,
+        "breakdown": {
+          "investigation_announced": 10,
+          "investigation_ongoing": 20,
+          "personnel_infiltration": 0,
+          "personnel_extraction": 0,
+          "technical_attacks": 10,
+          "sanctions_implemented": 30,
+          "legal_actions": 0,
+          "reputation_attacks": 5,
+          "decoupling_pressure": 0,
+          "foreign_infiltration": 0
+        }
+      },
+      "internal_risk": {
+        "score": 25,
+        "breakdown": {
+          "information_leakage": 10,
+          "personnel_mismanagement": 10,
+          "network_mismanagement": 0,
+          "facility_mismanagement": 0,
+          "information_mismanagement": 0,
+          "employee_whistleblowing": 0,
+          "technology_outflow": 0,
+          "negative_publicity": 5,
+          "institutional_deficiency": 0,
+          "compliance_operations": 0
+        }
+      },
+      "operational_impact": {
+        "score": 120
+      },
+      "security_impact": {
+        "score": 70
+      },
+      "trend": [
+        {
+          "month": "2024年9月",
+          "score": 0
+        },
+        {
+          "month": "2025年6月",
+          "score": 245
+        }
+      ]
+    },
+    "trend": [
+      {
+        "month": "2024年12月",
+        "score": 240
+      },
+      {
+        "month": "2025年6月",
+        "score": 290
+      }
+    ]
+  },
+  "last_updated": "2025-05-08T16:00:00+08:00"
+}

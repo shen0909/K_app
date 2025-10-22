@@ -1,0 +1,259 @@
+{
+  "company_id": "506",
+  "company_info": {
+    "description": "成立于2006年，总部位于中国深圳，是全球领先的无人机及影像技术解决方案提供商，业务覆盖消费级无人机、工业级无人机、手持影像系统等领域。截至2025年，大疆在全球无人机市场占有率超70%，并持续主导美国执法、救援等关键领域市场。",
+    "established_date": "2006年",
+    "founder": "未公开",
+    "global_presence": "主要业务集中在国内市场",
+    "patents": "具有相关技术专利",
+    "rd_investment": "持续投入研发资金",
+    "name": "深圳市大疆创新科技有限公司",
+    "english_name": "DJI (DJ-Innovations)",
+    "industry": "高新技术产业",
+    "location": "总部位于中国广东省",
+    "business_scope": "高新技术研发、生产和销售",
+    "company_type": "有限责任公司",
+    "market_value": "1430亿元人民币（2025年估值）",
+    "stock_price": "未上市"
+  },
+  "timeline_tracking": [
+    {
+      "date": "2024年10月18日",
+      "content": "大疆起诉美国国防部，要求撤销其被列入'中国军事企业清单'的决定，称该认定缺乏事实依据且损害了公司声誉和商业利益。大疆在起诉书中强调其为民用无人机制造商，与军事活动无关。",
+      "sources": [
+        {
+          "title": "大疆起诉美国国防部要求撤销军事企业认定",
+          "url": "https://www.caixin.com/2024-10-18/102244356.html",
+          "source": "财新网"
+        },
+        {
+          "title": "DJI sues Pentagon to remove it from Chinese military company list",
+          "url": "https://www.reuters.com/business/aerospace-defense/dji-sues-pentagon-remove-it-chinese-military-company-list-2024-10-18/",
+          "source": "路透社"
+        }
+      ]
+    },
+    {
+      "date": "2024年8月5日",
+      "content": "中国宣布自9月1日起限制无人机出口，反制美国制裁。这一措施被视为对美国限制中国无人机企业的直接回应，可能影响全球无人机供应链。",
+      "sources": [
+        {
+          "title": "中国限制无人机出口新规正式实施",
+          "url": "https://www.163.com/news/article/J5K8QG5N0001899O.html",
+          "source": "网易新闻"
+        },
+        {
+          "title": "商务部等部门发布关于无人驾驶航空器出口管制措施的公告",
+          "url": "http://www.mofcom.gov.cn/article/zwgk/zcfb/202408/20240803477063.shtml",
+          "source": "中国商务部"
+        }
+      ]
+    },
+    {
+      "date": "2024年6月17日",
+      "content": "美国众议院通过《反制中国无人机法案》，禁止大疆无人机未来在美销售，但参议院未通过该条款。该法案试图全面禁止大疆产品在美国市场的销售，但立法进程尚未完成。",
+      "sources": [
+        {
+          "title": "美众议院通过反制中国无人机法案",
+          "url": "https://www.reuters.com/technology/us-house-passes-bill-that-could-ban-dji-drones-2024-06-17/",
+          "source": "路透社"
+        },
+        {
+          "title": "House passes bill that could ban DJI drones in the US",
+          "url": "https://www.theverge.com/2024/6/17/24179842/house-passes-bill-ban-dji-drones-us",
+          "source": "The Verge"
+        }
+      ]
+    },
+    {
+      "date": "2023年4月15日",
+      "content": "美国得州法院判决大疆侵犯Textron公司专利，需赔偿2.79亿美元。这是大疆在美国面临的最大专利诉讼败诉案例，涉及无人机'悬停'和'远程跟踪'技术专利。",
+      "sources": [
+        {
+          "title": "大疆败诉需赔偿2.79亿美元专利费",
+          "url": "https://www.sohu.com/a/669234567_121124375",
+          "source": "搜狐网"
+        },
+        {
+          "title": "Textron wins $279 million patent case against DJI",
+          "url": "https://www.reuters.com/legal/litigation/textron-wins-279-million-patent-case-against-chinese-drone-maker-dji-2023-04-15/",
+          "source": "路透社"
+        }
+      ]
+    },
+    {
+      "date": "2020年12月18日",
+      "content": "美国商务部将大疆列入'实体清单'，禁止美国企业向其出口技术。这标志着美国对大疆制裁的正式开始，严重影响了大疆获取美国技术和组件的能力。",
+      "sources": [
+        {
+          "title": "美国商务部将大疆等中国企业列入实体清单",
+          "url": "https://finance.sina.com.cn/tech/2020-12-19/doc-iiznezxs896234.shtml",
+          "source": "新浪财经"
+        },
+        {
+          "title": "Commerce Department adds DJI to Entity List",
+          "url": "https://www.reuters.com/technology/us-adds-chinese-drone-maker-dji-entity-list-2020-12-18/",
+          "source": "路透社"
+        }
+      ]
+    }
+  ],
+  "risk_factors": [
+    {
+      "type": "tech-dependency",
+      "title": "技术依赖风险",
+      "level": "high",
+      "details": [
+        {
+          "title": "关键技术依赖",
+          "description": "企业在核心技术方面可能依赖美国或西方国家的技术供应链。"
+        },
+        {
+          "title": "设备供应链风险",
+          "description": "关键生产设备和原材料可能受到出口管制影响。"
+        }
+      ]
+    },
+    {
+      "type": "supply-chain",
+      "title": "供应链风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "上游供应商风险",
+          "description": "关键供应商可能因制裁措施而中断供货。"
+        },
+        {
+          "title": "国际供应链中断",
+          "description": "全球供应链可能因地缘政治因素受到影响。"
+        }
+      ]
+    },
+    {
+      "type": "market-access",
+      "title": "市场准入风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "海外市场限制",
+          "description": "可能面临海外市场准入限制，影响国际业务拓展。"
+        },
+        {
+          "title": "技术标准壁垒",
+          "description": "国际技术标准可能对中国企业设置更高门槛。"
+        }
+      ]
+    },
+    {
+      "type": "legal-compliance",
+      "title": "法律合规风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "出口管制合规",
+          "description": "需要确保业务活动符合各国出口管制法规要求。"
+        },
+        {
+          "title": "数据安全合规",
+          "description": "需要遵守各国数据保护和网络安全法律法规。"
+        }
+      ]
+    }
+  ],
+  "legal_basis": [
+    {
+      "category": "entity-list",
+      "title": "实体清单机制",
+      "summary": "美国商务部工业与安全局(BIS)管理的出口管制清单，限制美国企业向清单实体出口、再出口或转让受管制物项。",
+      "details": {
+        "legal_framework": "《出口管理条例》(EAR)第744.11条",
+        "implementation": "需要获得BIS许可证才能出口受管制物项，许可证申请采用推定拒绝政策",
+        "scope": "涵盖美国原产物项、含有超过最低限度美国成分的外国产品、使用美国技术或软件的直接产品",
+        "penalties": "违规可能面临刑事起诉、民事罚款、出口特权撤销等处罚",
+        "impact_assessment": "对中国高科技企业的技术获取和国际合作造成重大影响"
+      }
+    },
+    {
+      "category": "similar-cases",
+      "title": "类似案例",
+      "summary": "其他中国科技企业面临的制裁情况。",
+      "cases": [
+        {
+          "company": "华为技术有限公司",
+          "date": "2019年",
+          "action": "被列入实体清单，限制其获取美国技术和零部件",
+          "impact": "对全球5G发展和中美科技竞争产生深远影响"
+        },
+        {
+          "company": "中芯国际",
+          "date": "2020年",
+          "action": "被列入实体清单，限制其获取10nm及以下先进芯片生产技术",
+          "impact": "直接影响了中国半导体制造业的发展进程"
+        }
+      ]
+    }
+  ],
+  "risk_score": {
+    "total_score": 170,
+    "risk_level": "medium",
+    "components": {
+      "external_risk": {
+        "score": 95,
+        "breakdown": {
+          "investigation_announced": 10,
+          "investigation_ongoing": 20,
+          "personnel_infiltration": 0,
+          "personnel_extraction": 0,
+          "technical_attacks": 10,
+          "sanctions_implemented": 30,
+          "legal_actions": 0,
+          "reputation_attacks": 5,
+          "decoupling_pressure": 20,
+          "foreign_infiltration": 0
+        }
+      },
+      "internal_risk": {
+        "score": 5,
+        "breakdown": {
+          "information_leakage": 0,
+          "personnel_mismanagement": 0,
+          "network_mismanagement": 0,
+          "facility_mismanagement": 0,
+          "information_mismanagement": 0,
+          "employee_whistleblowing": 0,
+          "technology_outflow": 0,
+          "negative_publicity": 5,
+          "institutional_deficiency": 0,
+          "compliance_operations": 0
+        }
+      },
+      "operational_impact": {
+        "score": 40
+      },
+      "security_impact": {
+        "score": 30
+      },
+      "trend": [
+        {
+          "month": "2024年9月",
+          "score": 0
+        },
+        {
+          "month": "2025年5月",
+          "score": 170
+        }
+      ]
+    },
+    "trend": [
+      {
+        "month": "2024年12月",
+        "score": 120
+      },
+      {
+        "month": "2025年6月",
+        "score": 170
+      }
+    ]
+  },
+  "last_updated": "2025-06-09T15:20:08+08:00"
+}

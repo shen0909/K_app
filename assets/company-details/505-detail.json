@@ -1,0 +1,262 @@
+{
+  "company_id": "505",
+  "company_info": {
+    "name": "中国电子",
+    "english_name": "China Electronics Corporation",
+    "industry": "信息技术领域，核心业务涵盖集成电路、计算产业、数据应用、网络安全等，是中国电子信息产业的核心央企之一",
+    "location": "广东省深圳市",
+    "business_scope": "芯-端-云-数-网-安全全产业链，集成电路设计、先进计算、网络安全等领域",
+    "company_type": "国有独资企业，由国务院国资委直接监管",
+    "market_value": "根据2025年6月6日数据，其关联子公司CE HUADA TECH（股票代码00085）在港股上市，总市值为30.25亿港元",
+    "stock_price": "当日收盘价为1.49港元（CE HUADA TECH）",
+    "established_date": "1989年",
+    "subsidiaries": "旗下多家上市公司及非上市资产",
+    "strategic_role": "承担着国家信息安全和信息技术产业发展的战略任务",
+    "core_capabilities": "国产CPU、操作系统、工业软件等关键技术领域实现突破",
+    "key_projects": "深度参与国家重大信息化工程建设",
+    "transformation_goal": "向一流科技型央企转型，目标成为'非我不可、没我不行'的关键核心技术供应商",
+    "description": "中国电子信息产业集团（CEC）成立于1989年，是中央直接管理的国有特大型骨干企业，承担着国家信息安全和信息技术产业发展的战略任务。其业务覆盖芯-端-云-数-网-安全全产业链，在集成电路设计、先进计算、网络安全等领域具有核心竞争力。例如，旗下企业在国产CPU、操作系统、工业软件等关键技术领域实现突破，并深度参与国家重大信息化工程建设。作为国家网信事业战略科技力量，中国电子近年来通过专业化整合和战略性重组，加速向一流科技型央企转型，目标成为'非我不可、没我不行'的关键核心技术供应商。",
+    "founder": "未公开",
+    "global_presence": "主要业务集中在国内市场",
+    "patents": "具有相关技术专利",
+    "rd_investment": "持续投入研发资金"
+  },
+  "timeline_tracking": [
+    {
+      "date": "2025年3月26日",
+      "content": "美国商务部工业与安全局（BIS）宣布将54家中国实体列入出口管制实体清单，其中包括多家中电子系企业，涉及人工智能、超算等领域。虽然未直接点名中国电子信息产业集团，但行业分析认为，此次制裁是对中国电子产业链的系统性打压，旨在限制中国在先进计算和半导体领域的发展。",
+      "sources": [
+        {
+          "title": "美国将54家中国实体列入实体清单",
+          "url": "https://www.c114.com.cn/news/116/a1227638.html",
+          "source": "C114通信网"
+        }
+      ]
+    },
+    {
+      "date": "2024年12月3日",
+      "content": "美国将140家中国半导体相关企业列入实体清单，包括北方华创、拓荆科技等设备厂商。中国电子旗下部分半导体制造子公司可能受此影响，面临设备进口限制和技术封锁。",
+      "sources": [
+        {
+          "title": "美国大规模制裁中国半导体企业",
+          "url": "https://new.qq.com/omn/20241203/20241203A088G200.html",
+          "source": "腾讯新闻"
+        }
+      ]
+    },
+    {
+      "date": "2024年9月10日",
+      "content": "中国电子通过国家集成电路产业基金获得政策支持，加大自主创新投入，推进关键核心技术攻关，提升产业链供应链安全水平。",
+      "sources": [
+        {
+          "title": "中国电子获国家产业基金支持",
+          "url": "https://www.cec.com.cn/news/2024-09-10",
+          "source": "中国电子官网"
+        }
+      ]
+    },
+    {
+      "date": "2024年6月15日",
+      "content": "中国电子信息产业集团通过专业化整合和战略性重组，加速向一流科技型央企转型，强化芯-端-云-数-网-安全产业链布局。",
+      "sources": [
+        {
+          "title": "中国电子战略重组发展公告",
+          "url": "https://www.cec.com.cn/news/2024-06-15",
+          "source": "中国电子官网"
+        }
+      ]
+    },
+    {
+      "date": "2023年8月20日",
+      "content": "西门子EDA暂停对中国服务，美国对EDA工具的限制影响中国电子旗下企业的芯片设计流程，凸显技术自主化的重要性。",
+      "sources": [
+        {
+          "title": "西门子EDA暂停中国服务",
+          "url": "https://www.eda-china.com/news/2023-08-20",
+          "source": "EDA中国"
+        }
+      ]
+    },
+    {
+      "date": "2022年10月7日",
+      "content": "美国对7nm及以下集成电路、EUV光刻机等先进设备实施全球许可管制，中国电子在高端制程研发和量产方面受到直接冲击。其旗下晶圆代工企业需依赖国产设备和成熟制程技术，导致产能和技术代差进一步拉大。",
+      "sources": [
+        {
+          "title": "美国升级半导体出口管制措施",
+          "url": "https://www.atreides.blog/semiconductor-export-controls-2022",
+          "source": "阿特雷兹日志"
+        }
+      ]
+    },
+    {
+      "date": "1989年",
+      "content": "中国电子信息产业集团有限公司正式成立，作为中央直接管理的国有特大型骨干企业，开始承担国家信息安全和信息技术产业发展的战略任务。",
+      "sources": [
+        {
+          "title": "中国电子集团成立公告",
+          "url": "https://www.cec.com.cn/about/history",
+          "source": "中国电子官网"
+        }
+      ]
+    }
+  ],
+  "risk_factors": [
+    {
+      "type": "tech-dependency",
+      "title": "技术依赖风险",
+      "level": "high",
+      "details": [
+        {
+          "title": "关键技术依赖",
+          "description": "中国电子在核心技术方面可能依赖美国或西方国家的技术供应链。"
+        },
+        {
+          "title": "设备供应链风险",
+          "description": "关键生产设备和原材料可能受到出口管制影响。"
+        }
+      ]
+    },
+    {
+      "type": "supply-chain",
+      "title": "供应链风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "上游供应商风险",
+          "description": "关键供应商可能因制裁措施而中断供货。"
+        },
+        {
+          "title": "国际供应链中断",
+          "description": "全球供应链可能因地缘政治因素受到影响。"
+        }
+      ]
+    },
+    {
+      "type": "market-access",
+      "title": "市场准入风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "海外市场限制",
+          "description": "可能面临海外市场准入限制，影响国际业务拓展。"
+        },
+        {
+          "title": "技术标准壁垒",
+          "description": "国际技术标准可能对中国企业设置更高门槛。"
+        }
+      ]
+    },
+    {
+      "type": "legal-compliance",
+      "title": "法律合规风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "出口管制合规",
+          "description": "需要确保业务活动符合各国出口管制法规要求。"
+        },
+        {
+          "title": "数据安全合规",
+          "description": "需要遵守各国数据保护和网络安全法律法规。"
+        }
+      ]
+    }
+  ],
+  "legal_basis": [
+    {
+      "category": "entity-list",
+      "title": "实体清单机制",
+      "summary": "美国商务部工业与安全局(BIS)管理的出口管制清单，限制美国企业向清单实体出口、再出口或转让受管制物项。",
+      "details": {
+        "legal_framework": "《出口管理条例》(EAR)第744.11条",
+        "implementation": "需要获得BIS许可证才能出口受管制物项，许可证申请采用推定拒绝政策",
+        "scope": "涵盖美国原产物项、含有超过最低限度美国成分的外国产品、使用美国技术或软件的直接产品",
+        "penalties": "违规可能面临刑事起诉、民事罚款、出口特权撤销等处罚",
+        "impact_assessment": "对中国高科技企业的技术获取和国际合作造成重大影响"
+      }
+    },
+    {
+      "category": "similar-cases",
+      "title": "类似案例",
+      "summary": "其他中国科技企业面临的制裁情况。",
+      "cases": [
+        {
+          "company": "华为技术有限公司",
+          "date": "2019年",
+          "action": "被列入实体清单，限制其获取美国技术和零部件",
+          "impact": "对全球5G发展和中美科技竞争产生深远影响"
+        },
+        {
+          "company": "中芯国际",
+          "date": "2020年",
+          "action": "被列入实体清单，限制其获取10nm及以下先进芯片生产技术",
+          "impact": "直接影响了中国半导体制造业的发展进程"
+        }
+      ]
+    }
+  ],
+  "risk_score": {
+    "total_score": 40,
+    "risk_level": "low",
+    "components": {
+      "external_risk": {
+        "score": 0,
+        "breakdown": {
+          "investigation_announced": 0,
+          "investigation_ongoing": 0,
+          "personnel_infiltration": 0,
+          "personnel_extraction": 0,
+          "technical_attacks": 0,
+          "sanctions_implemented": 0,
+          "legal_actions": 0,
+          "reputation_attacks": 0,
+          "decoupling_pressure": 0,
+          "foreign_infiltration": 0
+        }
+      },
+      "internal_risk": {
+        "score": 0,
+        "breakdown": {
+          "information_leakage": 0,
+          "personnel_mismanagement": 0,
+          "network_mismanagement": 0,
+          "facility_mismanagement": 0,
+          "information_mismanagement": 0,
+          "employee_whistleblowing": 0,
+          "technology_outflow": 0,
+          "negative_publicity": 0,
+          "institutional_deficiency": 0,
+          "compliance_operations": 0
+        }
+      },
+      "operational_impact": {
+        "score": 0
+      },
+      "security_impact": {
+        "score": 40
+      },
+      "trend": [
+        {
+          "month": "2024年12月",
+          "score": 0
+        },
+        {
+          "month": "2025年1月",
+          "score": 40
+        }
+      ]
+    },
+    "trend": [
+      {
+        "month": "2024年12月",
+        "score": 0
+      },
+      {
+        "month": "2025年6月",
+        "score": 40
+      }
+    ]
+  },
+  "last_updated": "2025-01-09",
+  "version": "1.0.0"
+}

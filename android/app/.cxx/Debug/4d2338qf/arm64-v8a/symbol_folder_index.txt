@@ -1,0 +1,1 @@
+/Users/shenchenglin/project/kapp/build/app/intermediates/cxx/Debug/4d2338qf/obj/arm64-v8a

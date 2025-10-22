@@ -1,0 +1,249 @@
+{
+  "company_id": "514",
+  "company_info": {
+    "name": "中国南方电网有限责任公司",
+    "english_name": "China Southern Power Grid Company Limited",
+    "industry": "电力供应与传输行业",
+    "location": "中国广东省广州市",
+    "business_scope": "涵盖管制业务（电网运营）、新兴业务（综合能源服务、数字电网）、国际业务（跨境电力贸易）、金融业务及共享服务五大板块",
+    "company_type": "国有独资有限责任公司",
+    "market_value": "母公司未整体上市，控股子公司南网能源（003035）市值约201.52亿元",
+    "stock_price": "南网能源股价5.32元（2025年6月5日）",
+    "established_date": "2004年",
+    "founder": "由国务院国资委履行出资人职责",
+    "global_presence": "负责广东、广西、云南、贵州、海南五省区及港澳地区的电网投资、建设与运营，参与东南亚国家电网互联项目",
+    "patents": "掌握超（特）高压直流输电、柔性直流输电等核心技术",
+    "rd_investment": "持续投入电网技术研发和智能电网建设",
+    "description": "中国南方电网有限责任公司成立于2004年，是中央管理的国有重要骨干企业，服务人口2.72亿，供电面积100万平方公里。建成世界首个±800千伏特高压直流输电工程，西电东送形成'八条交流、十一条直流'的输电架构。2022年位列《财富》世界500强第89位，中国企业500强第31位。"
+  },
+  "timeline_tracking": [
+    {
+      "date": "2023年5月18日",
+      "content": "菲律宾总统马科斯宣布暂停中国参与的电网项目，理由是国家安全担忧。菲律宾政府担心中国企业参与关键基础设施可能影响国家能源安全，这直接影响了南方电网的海外业务拓展。",
+      "sources": [
+        {
+          "title": "菲律宾暂停中国电网项目引发能源安全担忧",
+          "url": "https://www.rappler.com/nation/marcos-suspends-china-power-grid-projects-security-concerns/",
+          "source": "Rappler"
+        },
+        {
+          "title": "Philippines suspends China power grid projects over security concerns",
+          "url": "https://www.reuters.com/world/asia-pacific/philippines-suspends-china-power-grid-projects-security-concerns-2023-05-18/",
+          "source": "路透社"
+        }
+      ]
+    },
+    {
+      "date": "2022年7月15日",
+      "content": "中国南方电网与老挝国家电力公司签署电力合作协议，参与老挝电网建设与运营，加强中老电力互联互通。这标志着南方电网在'一带一路'倡议下积极拓展海外市场。",
+      "sources": [
+        {
+          "title": "中国南方电网与老挝深化电力合作",
+          "url": "https://www.xinhuanet.com/english/asiapacific/2022-07/15/c_1310646789.htm",
+          "source": "新华社"
+        },
+        {
+          "title": "南方电网公司与老挝国家电力公司签署合作协议",
+          "url": "https://www.csg.cn/xwzx/2022/202207/t20220715_365421.html",
+          "source": "南方电网官网"
+        }
+      ]
+    },
+    {
+      "date": "2021年12月23日",
+      "content": "中国南方电网完成对越南、老挝、缅甸等国的跨境电力贸易，全年跨境电力贸易量达到189.2亿千瓦时，体现了区域电力合作的深化。",
+      "sources": [
+        {
+          "title": "南方电网2021年跨境电力贸易突破189亿千瓦时",
+          "url": "https://www.csg.cn/xwzx/2021/202112/t20211223_354632.html",
+          "source": "南方电网官网"
+        },
+        {
+          "title": "China Southern Power Grid expands cross-border electricity trade",
+          "url": "https://www.globaltimes.cn/page/202112/1243567.shtml",
+          "source": "环球时报"
+        }
+      ]
+    },
+    {
+      "date": "2020年6月30日",
+      "content": "南方电网海南联网二回工程投产，这是世界首个500千伏海底电缆工程，技术难度和规模均为世界之最，展现了中国在超高压海底输电技术方面的领先地位。",
+      "sources": [
+        {
+          "title": "世界首个500千伏海底电缆工程投产",
+          "url": "https://www.csg.cn/xwzx/2020/202006/t20200630_328765.html",
+          "source": "南方电网官网"
+        },
+        {
+          "title": "China completes world's first 500kV submarine cable project",
+          "url": "https://www.chinadaily.com.cn/a/202006/30/WS5efa6b9aa310834817254c8f.html",
+          "source": "中国日报"
+        }
+      ]
+    },
+    {
+      "date": "2018年10月11日",
+      "content": "美国政府在对华贸易战期间，开始审查中国国有企业在海外的投资项目，包括电网等关键基础设施领域，南方电网的海外项目面临更严格的审查。",
+      "sources": [
+        {
+          "title": "US scrutinizes Chinese state-owned enterprises' overseas investments",
+          "url": "https://www.scmp.com/economy/china-economy/article/2168147/us-scrutinizes-chinese-soes-overseas-investments-trade-war",
+          "source": "南华早报"
+        },
+        {
+          "title": "Trade war intensifies scrutiny of Chinese infrastructure investments",
+          "url": "https://www.ft.com/content/8b4e2d5a-cd65-11e8-b276-b9069bde0956",
+          "source": "金融时报"
+        }
+      ]
+    }
+  ],
+  "risk_factors": [
+    {
+      "type": "tech-dependency",
+      "title": "技术依赖风险",
+      "level": "high",
+      "details": [
+        {
+          "title": "关键技术依赖",
+          "description": "中国南方电网有限责任公司在核心技术方面可能依赖美国或西方国家的技术供应链。"
+        },
+        {
+          "title": "设备供应链风险",
+          "description": "关键生产设备和原材料可能受到出口管制影响。"
+        }
+      ]
+    },
+    {
+      "type": "supply-chain",
+      "title": "供应链风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "上游供应商风险",
+          "description": "关键供应商可能因制裁措施而中断供货。"
+        },
+        {
+          "title": "国际供应链中断",
+          "description": "全球供应链可能因地缘政治因素受到影响。"
+        }
+      ]
+    },
+    {
+      "type": "market-access",
+      "title": "市场准入风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "海外市场限制",
+          "description": "可能面临海外市场准入限制，影响国际业务拓展。"
+        },
+        {
+          "title": "技术标准壁垒",
+          "description": "国际技术标准可能对中国企业设置更高门槛。"
+        }
+      ]
+    },
+    {
+      "type": "legal-compliance",
+      "title": "法律合规风险",
+      "level": "medium",
+      "details": [
+        {
+          "title": "出口管制合规",
+          "description": "需要确保业务活动符合各国出口管制法规要求。"
+        },
+        {
+          "title": "数据安全合规",
+          "description": "需要遵守各国数据保护和网络安全法律法规。"
+        }
+      ]
+    }
+  ],
+  "legal_basis": [
+    {
+      "category": "entity-list",
+      "title": "实体清单机制",
+      "summary": "美国商务部工业与安全局(BIS)管理的出口管制清单，限制美国企业向清单实体出口、再出口或转让受管制物项。",
+      "details": {
+        "legal_framework": "《出口管理条例》(EAR)第744.11条",
+        "implementation": "需要获得BIS许可证才能出口受管制物项，许可证申请采用推定拒绝政策",
+        "scope": "涵盖美国原产物项、含有超过最低限度美国成分的外国产品、使用美国技术或软件的直接产品",
+        "penalties": "违规可能面临刑事起诉、民事罚款、出口特权撤销等处罚",
+        "impact_assessment": "对中国高科技企业的技术获取和国际合作造成重大影响"
+      }
+    },
+    {
+      "category": "similar-cases",
+      "title": "类似案例",
+      "summary": "其他中国科技企业面临的制裁情况。",
+      "cases": [
+        {
+          "company": "华为技术有限公司",
+          "date": "2019年",
+          "action": "被列入实体清单，限制其获取美国技术和零部件",
+          "impact": "对全球5G发展和中美科技竞争产生深远影响"
+        },
+        {
+          "company": "中芯国际",
+          "date": "2020年",
+          "action": "被列入实体清单，限制其获取10nm及以下先进芯片生产技术",
+          "impact": "直接影响了中国半导体制造业的发展进程"
+        }
+      ]
+    }
+  ],
+  "risk_score": {
+    "total_score": 60,
+    "risk_level": "low",
+    "components": {
+      "external_risk": {
+        "score": 25,
+        "breakdown": {
+          "investigation_announced": 0,
+          "investigation_ongoing": 10,
+          "personnel_infiltration": 0,
+          "personnel_extraction": 0,
+          "technical_attacks": 10,
+          "sanctions_implemented": 0,
+          "legal_actions": 0,
+          "reputation_attacks": 5,
+          "decoupling_pressure": 0,
+          "foreign_infiltration": 0
+        }
+      },
+      "internal_risk": {
+        "score": 5,
+        "breakdown": {
+          "information_leakage": 0,
+          "personnel_mismanagement": 0,
+          "network_mismanagement": 0,
+          "facility_mismanagement": 0,
+          "information_mismanagement": 0,
+          "employee_whistleblowing": 0,
+          "technology_outflow": 0,
+          "negative_publicity": 5,
+          "institutional_deficiency": 0,
+          "compliance_operations": 0
+        }
+      },
+      "operational_impact": {
+        "score": 10
+      },
+      "security_impact": {
+        "score": 20
+      }
+    },
+    "trend": [
+      {
+        "month": "2024年12月",
+        "score": 0
+      },
+      {
+        "month": "2025年5月",
+        "score": 60
+      }
+    ]
+  },
+  "last_updated": "2025-05-09T16:45:00+08:00"
+}
