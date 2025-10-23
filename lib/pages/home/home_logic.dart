@@ -23,7 +23,7 @@ class HomeLogic extends GetxController {
     super.onInit();
     pageController = PageController();
     // 启动Token保活服务
-    _startTokenKeepAlive();
+    // _startTokenKeepAlive();
   }
 
   Future<void> onReady() async {
