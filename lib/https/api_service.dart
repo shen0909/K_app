@@ -391,13 +391,13 @@ class ApiService {
       'code': 10010,
       'msg': '登录成功',
       'data': {
-        'token': innerResponse.data!['access_token'],
-        'userid': innerResponse.data!['user_uuid'],
-        'username': innerResponse.data!['username'],
-        'nickname': innerResponse.data!['nickname'],
-        'region': innerResponse.data!['region'],
-        'user_role': innerResponse.data!['role'],
-        'last_login_at': innerResponse.data!['last_login_at'],
+        'token': innerResponse.data!['access_token'] ?? '',
+        'userid': innerResponse.data!['user_uuid'] ?? '',
+        'username': innerResponse.data!['username'] ?? '',
+        'nickname': innerResponse.data!['nickname'] ?? '',
+        'region': innerResponse.data!['region'] ?? '',
+        'user_role': innerResponse.data!['role'] ?? 0,
+        'last_login_at': innerResponse.data!['last_login_at'] ?? '',
       }
     };
   }

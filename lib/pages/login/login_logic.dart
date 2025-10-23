@@ -192,18 +192,14 @@ class LoginLogic extends GetxController {
       }
       String username = credentials['username']!;
       String password = credentials['password']!;
-      
+
       if (kDebugMode) {
         print('生物认证成功，使用存储的凭据进行服务器登录，用户: $username');
       }
-      
-      var result = await ApiService().login(
-        username: username,
-        password: password,
-      );
-      
-      if (result['code'] == 10010) {
-        LoginData loginData = LoginData.fromJson(result['data']);
+
+      LoginData? loginData = await LoginApi.login(username, password);
+
+      if (loginData != null) {
         await FYSharedPreferenceUtils.saveLoginData(loginData);
         await FYSharedPreferenceUtils.setNotFirstLogin();
         
@@ -214,7 +210,7 @@ class LoginLogic extends GetxController {
         Get.offAllNamed(Routers.home);
       } else {
         // 登录失败，可能是凭据已过期
-        ToastUtil.showError(result['msg'] ?? '登录失败，请重新使用账号密码登录');
+        ToastUtil.showError('登录失败，请重新使用账号密码登录');
         // 清除可能已过期的凭据
         // await FYSharedPreferenceUtils.clearUserCredentials();
         // 登录失败时切换到密码登录

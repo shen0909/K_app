@@ -19,12 +19,12 @@ class LoginData {
 
   factory LoginData.fromJson(Map<String, dynamic> json) {
     return LoginData(
-      token: json['token'],
-      userid: json['userid'],
-      username: json['username'],
-      region: json['region'],
-      user_role: json['user_role'],
-      nickname: json['nickname'] ?? json['username'],
+      token: json['token'] ?? '',
+      userid: json['userid'] ?? '',
+      username: json['username'] ?? '',
+      region: json['region'] ?? '',
+      user_role: json['user_role'] ?? 0,
+      nickname: json['nickname'] ?? json['username'] ?? '',
       lastLoginAt: json['last_login_at'] ?? '',
     );
   }
