@@ -237,10 +237,10 @@ class ApiService {
     Map<String, dynamic> requestData = {
       "marker": "",
       "param_string": jsonEncode(paramData),
-      "service_category": "zqclient_plate",
-      "service_name": "zqclient_channel",
+      "service_category": "kq_client_plate",
+      "service_name": "kq_client_channel",
       "target_hall_name": "",
-      "timeout_milliseconds": 100000,
+      "timeout_milliseconds": 10000,
       "wait_return": true
     };
     await HttpService().sendChannelEvent(
@@ -347,8 +347,8 @@ class ApiService {
     }
 
     OuterLoginResponse? outerResponse = await outerLogin(
-      username: 'test4',
-      password: 'test4',
+      username: 'kq_app',
+      password: '3tfqkQ2Td&bYLxiZ',
     );
 
     if (outerResponse == null || !outerResponse.isSuccess) {

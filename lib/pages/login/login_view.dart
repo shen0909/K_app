@@ -31,7 +31,7 @@ class LoginPage extends StatelessWidget {
           ),
           SizedBox(height: 16.w),
           Text(
-            'FY App',
+            '科技嘹亮',
             style: FYTextStyles.loginTitleStyle(),
           ),
           Padding(
