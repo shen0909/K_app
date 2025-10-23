@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:kapp/services/token_keep_alive_service.dart';
 import 'package:kapp/utils/shared_prefer.dart';
 import 'package:flutter/foundation.dart';
+import '../../cache/cache_config.dart';
 import '../../utils/dialog_utils.dart';
 import '../../cache/business_cache_service.dart';
 import '../../models/banner_models.dart';
@@ -28,7 +29,7 @@ class HomeLogic extends GetxController {
 
   Future<void> onReady() async {
     super.onReady();
-    await getHomePageData(); // 获取首页数据（轮播图+风险预警+实体清单）
+    await getBannerData(); // 获取轮播图数据（优先缓存，后台更新）
     // 启动自动轮播
     _startAutoPlay();
   }
@@ -183,104 +184,179 @@ class HomeLogic extends GetxController {
     Get.toNamed(Routers.detailList);
   }
 
-  /// 获取首页数据（缓存优先，后台更新策略）
-  Future<void> getHomePageData() async {
+  /// 获取轮播图数据（缓存优先，后台更新策略）
+  Future<void> getBannerData() async {
     try {
-      // 1. 首先尝试从缓存加载数据（立即显示）
-      await _loadHomeDataFromCache();
+      // 1. 首先尝试从缓存加载轮播图数据（立即显示）
+      await _loadBannerDataFromCache();
+      // 2. 后台调用接口更新轮播图数据
+      _updateBannerDataInBackground();
 
-      // 2. 后台调用接口更新数据
-      _updateHomeDataInBackground();
-      
     } catch (e) {
       if (kDebugMode) {
-        print("❌ 获取首页数据出错: $e");
+        print("❌ 获取轮播图数据出错: $e");
       }
     }
   }
 
-  /// 从缓存加载首页数据（立即显示）
-  Future<void> _loadHomeDataFromCache() async {
+  // ==================== 旧的首页数据获取方法（已弃用）====================
+  // /// 获取首页数据（缓存优先，后台更新策略）
+  // Future<void> getHomePageData() async {
+  //   try {
+  //     // 1. 首先尝试从缓存加载数据（立即显示）
+  //     await _loadHomeDataFromCache();
+  //
+  //     // 2. 后台调用接口更新数据
+  //     _updateHomeDataInBackground();
+  //
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("❌ 获取首页数据出错: $e");
+  //     }
+  //   }
+  // }
+
+  /// 从缓存加载轮播图数据（立即显示）
+  Future<void> _loadBannerDataFromCache() async {
     try {
       if (kDebugMode) {
-        print("🔄 尝试从缓存加载首页数据");
+        print("🔄 尝试从缓存加载轮播图数据");
       }
 
-      // 从缓存加载数据（不强制更新）
-      final cachedHomeData = await BusinessCacheService.instance.getHomePageDataWithCache();
-      
-      if (cachedHomeData != null) {
-        // 处理轮播图数据
-        if (cachedHomeData['banner'] != null) {
-          await _processBannerData(cachedHomeData['banner']);
-        }
-        
-        // 处理风险预警数据
-        if (cachedHomeData['enterprise'] != null) {
-          _processEnterpriseData(cachedHomeData['enterprise']);
-        }
-        
-        // 处理实体清单数据
-        if (cachedHomeData['sanction'] != null) {
-          _processSanctionData(cachedHomeData['sanction']);
-        }
-        
+      // 从缓存加载轮播图数据（不强制更新）
+      final cachedBanners = await BusinessCacheService.instance.getBannerListWithCache();
+
+      if (cachedBanners != null && cachedBanners.isNotEmpty) {
+        // 更新UI
+        state.bannerList.assignAll(cachedBanners);
+
         if (kDebugMode) {
-          print("✅ 成功从缓存加载首页数据");
+          print("✅ 成功从缓存加载${cachedBanners.length}个轮播图");
         }
       } else {
         if (kDebugMode) {
-          print("⚠️ 缓存中没有首页数据");
+          print("⚠️ 缓存中没有轮播图数据");
         }
       }
-      
+
     } catch (e) {
       if (kDebugMode) {
-        print("❌ 从缓存加载首页数据失败: $e");
+        print("❌ 从缓存加载轮播图数据失败: $e");
       }
     }
   }
 
-  /// 后台更新首页数据
-  Future<void> _updateHomeDataInBackground() async {
+  // /// 从缓存加载首页数据（立即显示）- 已弃用
+  // Future<void> _loadHomeDataFromCache() async {
+  //   try {
+  //     if (kDebugMode) {
+  //       print("🔄 尝试从缓存加载首页数据");
+  //     }
+  //
+  //     // 从缓存加载数据（不强制更新）
+  //     final cachedHomeData = await BusinessCacheService.instance.getHomePageDataWithCache();
+  //
+  //     if (cachedHomeData != null) {
+  //       // 处理轮播图数据
+  //       if (cachedHomeData['banner'] != null) {
+  //         await _processBannerData(cachedHomeData['banner']);
+  //       }
+  //
+  //       // 处理风险预警数据
+  //       if (cachedHomeData['enterprise'] != null) {
+  //         _processEnterpriseData(cachedHomeData['enterprise']);
+  //       }
+  //
+  //       // 处理实体清单数据
+  //       if (cachedHomeData['sanction'] != null) {
+  //         _processSanctionData(cachedHomeData['sanction']);
+  //       }
+  //
+  //       if (kDebugMode) {
+  //         print("✅ 成功从缓存加载首页数据");
+  //       }
+  //     } else {
+  //       if (kDebugMode) {
+  //         print("⚠️ 缓存中没有首页数据");
+  //       }
+  //     }
+  //
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("❌ 从缓存加载首页数据失败: $e");
+  //     }
+  //   }
+  // }
+
+  /// 后台更新轮播图数据
+  Future<void> _updateBannerDataInBackground() async {
     try {
       if (kDebugMode) {
-        print("🔄 后台调用接口更新首页数据");
+        print("🔄 后台调用接口更新轮播图数据");
       }
-      // 直接调用接口获取最新数据
-      final result = await ApiService().getHomePageData();
+      // 直接调用接口获取最新轮播图数据
+      final result = await ApiService().getBannerLists();
       if (result != null && result['执行结果'] == true) {
-        final returnData = result['返回数据'];
-        if (returnData != null) {
-          // 更新缓存
-          await BusinessCacheService.instance.updateHomePageCache(returnData);
+        final bannerData = result['返回数据'];
+        if (bannerData != null && bannerData is List) {
           // 处理轮播图数据
-          if (returnData['banner'] != null) {
-            await _processBannerData(returnData['banner']);
-          }
-          // 处理风险预警数据
-          if (returnData['enterprise'] != null) {
-            _processEnterpriseData(returnData['enterprise']);
-          }
-          // 处理实体清单数据
-          if (returnData['sanction'] != null) {
-            _processSanctionData(returnData['sanction']);
-          }
+          await _processBannerData(bannerData);
           if (kDebugMode) {
-            print("✅ 后台数据更新完成");
+            print("✅ 后台轮播图数据更新完成");
           }
         }
       } else {
         if (kDebugMode) {
-          print("⚠️ 后台数据更新失败，保持缓存数据");
+          print("⚠️ 后台轮播图数据更新失败，保持缓存数据");
         }
       }
     } catch (e) {
       if (kDebugMode) {
-        print("❌ 后台数据更新异常: $e，保持缓存数据");
+        print("❌ 后台轮播图数据更新异常: $e，保持缓存数据");
       }
     }
   }
+
+  // /// 后台更新首页数据 - 已弃用
+  // Future<void> _updateHomeDataInBackground() async {
+  //   try {
+  //     if (kDebugMode) {
+  //       print("🔄 后台调用接口更新首页数据");
+  //     }
+  //     // 直接调用接口获取最新数据
+  //     final result = await ApiService().getHomePageData();
+  //     if (result != null && result['执行结果'] == true) {
+  //       final returnData = result['返回数据'];
+  //       if (returnData != null) {
+  //         // 更新缓存
+  //         await BusinessCacheService.instance.updateHomePageCache(returnData);
+  //         // 处理轮播图数据
+  //         if (returnData['banner'] != null) {
+  //           await _processBannerData(returnData['banner']);
+  //         }
+  //         // 处理风险预警数据
+  //         if (returnData['enterprise'] != null) {
+  //           _processEnterpriseData(returnData['enterprise']);
+  //         }
+  //         // 处理实体清单数据
+  //         if (returnData['sanction'] != null) {
+  //           _processSanctionData(returnData['sanction']);
+  //         }
+  //         if (kDebugMode) {
+  //           print("✅ 后台数据更新完成");
+  //         }
+  //       }
+  //     } else {
+  //       if (kDebugMode) {
+  //         print("⚠️ 后台数据更新失败，保持缓存数据");
+  //       }
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("❌ 后台数据更新异常: $e，保持缓存数据");
+  //     }
+  //   }
+  // }
 
 
 
@@ -292,12 +368,12 @@ class HomeLogic extends GetxController {
             .map<BannerModels>((item) => BannerModels.fromJson(item))
             .where((banner) => banner.enable) // 只显示启用的轮播图
             .toList();
-        
         // 按sort字段排序
         banners.sort((a, b) => a.sort.compareTo(b.sort));
-        
+        // 更新UI
         state.bannerList.assignAll(banners);
-        
+        // 更新缓存（后台更新时需要同步更新缓存）
+        await _updateBannerCache(bannerData);
         if (kDebugMode) {
           print("✅ 成功处理${banners.length}个轮播图数据");
         }
@@ -309,51 +385,76 @@ class HomeLogic extends GetxController {
     }
   }
 
-  /// 处理企业风险数据
-  void _processEnterpriseData(dynamic enterpriseData) {
+  /// 更新轮播图缓存
+  Future<void> _updateBannerCache(List<dynamic> bannerData) async {
     try {
-      if (enterpriseData != null) {
-        int highRisk = enterpriseData['高风险'] ?? 0;
-        int mediumRisk = enterpriseData['中风险'] ?? 0;
-        int lowRisk = enterpriseData['低风险'] ?? 0;
-        
-        state.updateRiskScoreCount(
-          highRisk: highRisk,
-          mediumRisk: mediumRisk,
-          lowRisk: lowRisk,
-        );
-        
-        if (kDebugMode) {
-          print("✅ 成功更新风险评分数量 - 高风险:$highRisk, 中风险:$mediumRisk, 低风险:$lowRisk");
-        }
+      await BusinessCacheService.instance.cacheManager.set(
+        'banner_list',
+        bannerData,
+        ttl: const Duration(hours: 6),
+        priority: CachePriority.high,
+        metadata: {
+          'requestTime': DateTime.now().millisecondsSinceEpoch,
+          'dataType': 'banner_list',
+          'itemCount': bannerData.length,
+        },
+      );
+      if (kDebugMode) {
+        print("✅ 轮播图缓存已更新");
       }
     } catch (e) {
       if (kDebugMode) {
-        print("❌ 处理企业风险数据失败: $e");
+        print("❌ 更新轮播图缓存失败: $e");
       }
     }
   }
 
-  /// 处理实体清单数据
-  void _processSanctionData(dynamic sanctionData) {
-    try {
-      if (sanctionData != null) {
-        int allCount = sanctionData['all_count'] ?? 0;
-        String updateDate = sanctionData['update_date'] ?? '';
-        
-        state.updateSanctionData(
-          totalCount: allCount,
-          updateDate: updateDate,
-        );
-        
-        if (kDebugMode) {
-          print("✅ 成功更新实体清单数据 - 总数:$allCount, 更新时间:$updateDate");
-        }
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print("❌ 处理实体清单数据失败: $e");
-      }
-    }
-  }
+  // ==================== 以下方法已弃用（首页数据相关）====================
+  // /// 处理企业风险数据
+  // void _processEnterpriseData(dynamic enterpriseData) {
+  //   try {
+  //     if (enterpriseData != null) {
+  //       int highRisk = enterpriseData['高风险'] ?? 0;
+  //       int mediumRisk = enterpriseData['中风险'] ?? 0;
+  //       int lowRisk = enterpriseData['低风险'] ?? 0;
+  //
+  //       state.updateRiskScoreCount(
+  //         highRisk: highRisk,
+  //         mediumRisk: mediumRisk,
+  //         lowRisk: lowRisk,
+  //       );
+  //
+  //       if (kDebugMode) {
+  //         print("✅ 成功更新风险评分数量 - 高风险:$highRisk, 中风险:$mediumRisk, 低风险:$lowRisk");
+  //       }
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("❌ 处理企业风险数据失败: $e");
+  //     }
+  //   }
+  // }
+  //
+  // /// 处理实体清单数据
+  // void _processSanctionData(dynamic sanctionData) {
+  //   try {
+  //     if (sanctionData != null) {
+  //       int allCount = sanctionData['all_count'] ?? 0;
+  //       String updateDate = sanctionData['update_date'] ?? '';
+  //
+  //       state.updateSanctionData(
+  //         totalCount: allCount,
+  //         updateDate: updateDate,
+  //       );
+  //
+  //       if (kDebugMode) {
+  //         print("✅ 成功更新实体清单数据 - 总数:$allCount, 更新时间:$updateDate");
+  //       }
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("❌ 处理实体清单数据失败: $e");
+  //     }
+  //   }
+  // }
 }
