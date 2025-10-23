@@ -19,6 +19,7 @@ import 'package:kapp/pages/setting/pattern_setup/pattern_setup_view.dart';
 import 'package:kapp/pages/pattern_lock/pattern_lock_view.dart';
 import 'package:kapp/pages/setting/user_analysis/user_analysis_view.dart';
 import 'package:kapp/pages/banner_content/banner_content_view.dart';
+import 'package:kapp/pages/main_tab/main_tab_view.dart';
 import '../pages/login/lock_method_selection/lock_method_selection_view.dart';
 import '../pages/setting/permission_request/permission_request_view.dart';
 import '../pages/setting/role_manager/role_manager_view.dart';
@@ -29,6 +30,7 @@ class Routers {
   static const String splash = '/splash';
   static const String login = '/login';
   static const String update = '/update';
+  static const String mainTab = '/main_tab';
   static const String home = '/home';
   static const String risk = '/risk';
   static const String riskDetails = '/risk/details';
@@ -58,6 +60,7 @@ class Routers {
   static final List<GetPage> pages = [
     // GetPage(name: splash, page: () => SplashPage()),
     GetPage(name: login, page: () => LoginPage()),
+    GetPage(name: mainTab, page: () => MainTabPage()),
     GetPage(name: home, page: () => HomePage()),
     GetPage(name: update, page: () => UpdatePagePage()),
     GetPage(name: risk, page: () => RiskPage()),

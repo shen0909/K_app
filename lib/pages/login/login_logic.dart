@@ -207,7 +207,7 @@ class LoginLogic extends GetxController {
           print('生物认证登录成功');
         }
         
-        Get.offAllNamed(Routers.home);
+        Get.offAllNamed(Routers.mainTab);
       } else {
         // 登录失败，可能是凭据已过期
         ToastUtil.showError('登录失败，请重新使用账号密码登录');
@@ -312,7 +312,7 @@ class LoginLogic extends GetxController {
             ToastUtil.showShort('请设置安全锁屏方式');
             Get.offAllNamed(Routers.lockMethodSelection);
           } else {
-            Get.offAllNamed(Routers.home);
+            Get.offAllNamed(Routers.mainTab);
           }
         }
       } else {

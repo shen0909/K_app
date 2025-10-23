@@ -29,7 +29,7 @@ class LockMethodSelectionLogic extends GetxController {
     if (result == true) {
       // 设置成功，跳转到主页
       ToastUtil.showSuccess('划线解锁设置成功');
-      Get.offAllNamed(Routers.home);
+      Get.offAllNamed(Routers.mainTab);
     }
   }
   
@@ -63,7 +63,7 @@ class LockMethodSelectionLogic extends GetxController {
         await PatternLockUtil.enablePatternLock(false);
         
         ToastUtil.showSuccess('指纹解锁设置成功');
-        Get.offAllNamed(Routers.home);
+        Get.offAllNamed(Routers.mainTab);
       }
     } catch (e) {
       ToastUtil.showError(e.toString());
