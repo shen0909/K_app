@@ -27,11 +27,19 @@ class UseTutorialPage extends StatelessWidget {
         children: [
           Container(
             height: 48.h,
-            width: double.infinity,
+            // width: double.infinity,
             color: FYColors.whiteColor,
-            alignment: Alignment.centerLeft,
+            alignment: Alignment.bottomLeft,
             padding: EdgeInsets.only(left: 30.w),
             child: _buildTabItem('基础功能', 0),
+          ),
+          Container(
+            padding: EdgeInsets.only(left: 70.w),
+            alignment: Alignment.bottomLeft,
+            child: CustomPaint(
+              size: Size(6.w, 4.h),
+              painter: _TrianglePainter(color: FYColors.color_3361FE),
+            ),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -47,6 +55,7 @@ class UseTutorialPage extends StatelessWidget {
   Widget _buildTabItem(String title, int index) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           title,
@@ -66,10 +75,6 @@ class UseTutorialPage extends StatelessWidget {
               topRight: Radius.circular(1.r),
             ),
           ),
-        ),
-        CustomPaint(
-          size: Size(6.w, 4.h),
-          painter: _TrianglePainter(color: FYColors.color_3361FE),
         ),
       ],
     );
