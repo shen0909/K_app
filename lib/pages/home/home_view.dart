@@ -352,72 +352,93 @@ class HomePage extends StatelessWidget {
 
   // 新闻条目
   Widget _buildNewsItem(HotNewsModel news, String iconType) {
-    return GestureDetector(
-      onTap: () => logic.goToHotDetails(news),
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 14.h),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: Color(0xFFD8D8D8),
-              width: 1.w,
-            ),
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Obx(() {
+      // 检查当前新闻是否已读
+      bool isRead = state.isNewsRead(news.uuid);
+
+      return GestureDetector(
+        onTap: () => logic.goToHotDetails(news),
+        child: Stack(
           children: [
-            // 火焰图标
-            if (iconType != 'none')
-              Padding(
-                padding: EdgeInsets.only(right: 8.w, top: 2.h),
-                child: CustomPaint(
-                  size: Size(12.w, 15.h),
-                  painter: _FlameIconPainter(iconType),
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 14.h),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: Color(0xFFD8D8D8),
+                    width: 1.w,
+                  ),
                 ),
               ),
-            // 内容区域
-            Expanded(
-              child: Column(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 标题
-                  Text(
-                    news.title,
-                    style: TextStyle(
-                      color: Color(0xFF3D3D3D),
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w400,
-                      height: 1.54,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  SizedBox(height: 4.h),
-                  // 来源和日期
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '${news.medium}${' ' * 100}${news.publishTime}',
-                          style: TextStyle(
-                            color: Color(0xFFA4A4A4),
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w400,
-                            height: 2.4,
-                          ),
-                          maxLines: 1,
-                        ),
+                  // 火焰图标
+                  if (iconType != 'none')
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.w, top: 2.h),
+                      child: CustomPaint(
+                        size: Size(12.w, 15.h),
+                        painter: _FlameIconPainter(iconType),
                       ),
-                    ],
+                    ),
+                  // 内容区域
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // 标题
+                        Text(
+                          news.title,
+                          style: TextStyle(
+                            // 已读状态使用较浅的颜色
+                            color:
+                                isRead ? Color(0xFFA6A6A6) : Color(0xFF3D3D3D),
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w400,
+                            height: 1.54,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: 4.h),
+                        // 来源和日期
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${news.medium}${' ' * 100}${news.publishTime}',
+                                style: TextStyle(
+                                  color: Color(0xFFA4A4A4),
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.w400,
+                                  height: 2.4,
+                                ),
+                                maxLines: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
+            if(isRead)
+              Positioned(
+                right: 0,
+                child: Image.asset(
+                  FYImages.hotIsRead,
+                  width: 64.w,
+                  height: 64.w,
+                  fit: BoxFit.fitWidth,
+                ),
+              )
           ],
         ),
-      ),
-    );
+      );
+    });
   }
 }
 

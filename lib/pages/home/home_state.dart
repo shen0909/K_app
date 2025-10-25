@@ -32,6 +32,9 @@ class HomeState {
   // 热点新闻列表
   final hotNewsList = <HotNewsModel>[].obs;
 
+  // 本地已读新闻ID集合 - 用于即时UI反馈，结合服务器数据
+  final RxSet<String> localReadNewsIds = <String>{}.obs;
+
   final RxBool isBannerTouching = false.obs; //是否触摸轮播图
 
   HomeState() {
@@ -70,6 +73,33 @@ class HomeState {
   }) {
     listTotalCount.value = totalCount;
     listUpdateTime.value = updateDate;
+  }
+
+  /// 标记新闻为已读（本地即时更新）
+  void markNewsAsRead(String newsId) {
+    localReadNewsIds.add(newsId);
+  }
+
+  /// 检查新闻是否已读（结合服务器数据和本地状态）
+  bool isNewsRead(String newsId) {
+    // 首先查找新闻在列表中的服务器状态
+    final newsItem = hotNewsList.firstWhereOrNull((item) => item.uuid == newsId);
+    if (newsItem != null) {
+      // 如果服务器标记为已读，或者本地标记为已读，都认为是已读
+      return newsItem.isRead || localReadNewsIds.contains(newsId);
+    }
+    // 如果新闻不在当前列表中，只检查本地状态
+    return localReadNewsIds.contains(newsId);
+  }
+
+  /// 清理本地已读状态（当服务器数据更新时）
+  void syncServerReadStatus() {
+    // 移除已经被服务器标记为已读的本地状态
+    final serverReadIds = hotNewsList
+        .where((item) => item.isRead)
+        .map((item) => item.uuid)
+        .toSet();
+    localReadNewsIds.removeWhere((id) => serverReadIds.contains(id));
   }
 
 }
