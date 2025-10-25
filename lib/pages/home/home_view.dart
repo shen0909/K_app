@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kapp/main.dart';
 import 'package:kapp/styles/colors.dart';
 import 'package:kapp/styles/image_resource.dart';
-import 'package:kapp/styles/text_styles.dart';
 import 'home_logic.dart';
 import 'home_state.dart';
 
@@ -21,49 +20,59 @@ class HomePage extends StatelessWidget {
       backgroundColor: FYColors.color_F6F8FC,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        bottom: true,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(left: 12.0.w, right: 12.w, top: 8.h),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Image.asset(
-                          FYImages.appIcon_32,
-                          width: 32.w,
-                          height: 32.h,
-                          fit: BoxFit.contain,
-                        ),
-                        SizedBox(width: 10.w),
-                        Text(
-                          'FY APP',
-                          style: FYTextStyles.getAppTitle(),
-                        )
-                      ],
+        bottom: false,
+        top: false, // 由于 Stack 中有 Positioned 覆盖顶部，这里设置为 false 可以避免顶部状态栏留白
+        child: Stack(
+          children: [
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 215.w,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xFF0060FF),
+                      Color(0xFFF4F4F4),
+                    ],
+                    // stops: [0.0, 0.5],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          // 16.h 的留白，让轮播图的顶部略低于屏幕顶端
+                          SizedBox(height: 16.w),
+                          // 轮播图区域
+                          _buildHeader(),
+                          SizedBox(height: 24.w),
+                          // 热点推荐区域 (白色背景块)
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
+                            ),
+                            // 确保底部留白，避免内容被 TabBar 等遮挡
+                            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 100.h),
+                            child: _buildHotNewsSection(),
+                          ),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: 12.h),
-                    _buildHeader(),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              SizedBox(height: 16.h),
-              Padding(
-                padding: EdgeInsets.only(left: 28.0.w, right: 28.w),
-                child: Column(
-                  children: [
-                    Obx(() => _buildRiskWarning()),
-                    SizedBox(height: 16.w),
-                    _buildQuickMenu(),
-                    SizedBox(height: 16.w),
-                    _buildListUpdate(),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -72,8 +81,8 @@ class HomePage extends StatelessWidget {
   // 顶部轮播图区域
   Widget _buildHeader() {
     return Container(
-      width: double.infinity,
-      height: isPad ? 288.w : 220.w,
+      width: 343.w,
+      height: isPad ? 288.w : 182.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(12.r)),
       ),
@@ -92,9 +101,7 @@ class HomePage extends StatelessWidget {
                     width: double.infinity,
                     child: Image.asset(
                       FYImages.bannerLoad,
-                      fit: BoxFit.fill,
-                      width: double.infinity,
-                      height: isPad ? 288.w : 220.w,
+                      fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
                           color: Colors.grey[300],
@@ -183,17 +190,17 @@ class HomePage extends StatelessWidget {
                   return Container(); // 没有数据时不显示指示器
                 }
                 return Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: List.generate(bannerCount, (index) {
                     return Container(
-                      width: 8.w,
-                      height: 8.w,
-                      margin: EdgeInsets.symmetric(horizontal: 2.5.w),
+                      width: 6.w,
+                      height: 5.h,
+                      margin: EdgeInsets.symmetric(horizontal: 3.w),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: state.currentBannerIndex.value == index
                             ? Colors.white
-                            : Colors.white54,
+                            : Colors.white.withOpacity(0.45),
                       ),
                     );
                   }),
@@ -201,9 +208,7 @@ class HomePage extends StatelessWidget {
               }),
             )
           ],
-        ),
-      ),
-    );
+        )));
   }
 
   // 构建轮播图图片
@@ -212,38 +217,43 @@ class HomePage extends StatelessWidget {
       final banner = state.bannerList[index];
       // 检查是否有图片URL
       if (banner.imageUrl.isNotEmpty) {
-        return CachedNetworkImage(
-          imageUrl: banner.imageUrl,
-          fit: BoxFit.fill,
-          width: double.infinity,
-          height: isPad ? 288.w : 220.w,
-          errorWidget: (context, url, error) {
-            // 网络图片加载失败，显示占位图
-            return Image.asset(
-              FYImages.bannerLoad,
-              fit: BoxFit.contain,
-              width: double.infinity,
-              height: isPad ? 288.w : 220.w,
-            );
-          },
-          // 缓存配置
-          cacheKey: 'banner_${banner.uuid}',
-          maxWidthDiskCache: 800,
-          maxHeightDiskCache: 600,
-          memCacheWidth: 800,
-          memCacheHeight: 600,
+        return Container(
+          color: Colors.grey,
+          child: CachedNetworkImage(
+            imageUrl: banner.imageUrl,
+            fit: BoxFit.cover,
+            width: 343.w,
+            height: 183.h,
+            errorWidget: (context, url, error) {
+              // 网络图片加载失败，显示占位图
+              return Image.asset(
+                FYImages.bannerLoad,
+                fit: BoxFit.cover,
+                width: 343.w,
+                height: 183.h,
+              );
+            },
+            // 缓存配置
+            cacheKey: 'banner_${banner.uuid}',
+            maxWidthDiskCache: 800,
+            maxHeightDiskCache: 600,
+            memCacheWidth: 800,
+            memCacheHeight: 600,
+          ),
         );
       }
     }
-    
+
     // 没有图片数据时，显示占位图
     return Image.asset(
       FYImages.bannerLoad,
-      fit: BoxFit.contain,
-      width: double.infinity,
-      height: isPad ? 288.w : 220.w,
+      fit: BoxFit.cover,
+      width: 343.w,
+      height: 183.h,
       errorBuilder: (context, error, stackTrace) {
         return Container(
+          width: 343.w,
+          height: 183.h,
           color: Colors.grey[300],
           child: Center(
             child: Icon(Icons.image),
@@ -262,246 +272,485 @@ class HomePage extends StatelessWidget {
     return '暂无标题';
   }
 
-  // 风险预警卡片
-  Widget _buildRiskWarning() {
-    return GestureDetector(
-      onTap: () => logic.goRisk(),
-      child: Container(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 22.h, bottom: 20.h),
-        decoration: BoxDecoration(
-          image: const DecorationImage(image: AssetImage(FYImages.riskyBg), fit: BoxFit.cover),
-          borderRadius: BorderRadius.circular(15.r),
-        ),
-        child: Column(
+  // 热点推荐区域
+  Widget _buildHotNewsSection() {
+    return Column(
+      children: [
+        // 标题行
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                // todo：暂时去掉红点
-                // badges.Badge(
-                //   badgeContent: Text(
-                //     state.notificationCount.toString(),
-                //     style: TextStyle(color: Colors.white, fontSize: 12.sp),
-                //   ),
-                //   badgeStyle: const badges.BadgeStyle(badgeColor: Colors.red),
-                //   child: Image.asset(FYImages.riskIcon),
-                // ),
-                Image.asset(FYImages.riskIcon),
-                SizedBox(width: 16.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "风险预警",
-                      style: TextStyle(
-                        color: FYColors.color_1D4293,
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
+            Text(
+              '热点推荐',
+              style: TextStyle(
+                color: Color(0xFF3D3D3D),
+                fontSize: 16.sp,
+                fontWeight: FontWeight.bold,
+                height: 1.0,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => logic.goHotPot(),
+              child: Row(
+                children: [
+                  Text(
+                    '查看更多',
+                    style: TextStyle(
+                      color: Color(0xFF2E90E7),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w400,
+                      height: 1.14,
                     ),
-                    Text(
-                      "实时监测风险，智能预警推送",
-                      style: TextStyle(
-                        color: FYColors.color_555555,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(width: 4.w),
+                  Icon(Icons.arrow_forward_ios,size: 14.w,color: Color(0xFF2E90E7),)
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 20.h),
+        // 新闻列表
+        _buildNewsList(),
+      ],
+    );
+  }
+
+  // 新闻列表
+  Widget _buildNewsList() {
+    // 模拟新闻数据
+    final List<Map<String, dynamic>> newsList = [
+      {
+        'iconType': 'red', // 红色火焰
+        'title': '美国政府限制英伟达向中国出口H20芯片',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'orange', // 橙色火焰
+        'title': '美加速生产新型B61-13核炸弹',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'green', // 绿色火焰
+        'title': '韩国推出230亿美元芯片支持计划',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'brown', // 棕色火焰
+        'title': '特朗普发布行政令，推动美军优先采购商业航空…',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'blue', // 蓝色火焰
+        'title': '美韩联手打造下一代军用无人机',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'none',
+        'title': '美国政府限制英伟达向中国出口H20芯片',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'none',
+        'title': '美加速生产新型B61-13核炸弹',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+      {
+        'iconType': 'none',
+        'title': '韩国推出230亿美元芯片支持计划',
+        'source': '路透社',
+        'date': '2025年10月11日'
+      },
+    ];
+
+    return Column(
+      children: newsList.map((news) => _buildNewsItem(news)).toList(),
+    );
+  }
+
+  // 新闻条目
+  Widget _buildNewsItem(Map<String, dynamic> news) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 14.h),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: Color(0xFFD8D8D8),
+            width: 1,
+          ),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 火焰图标
+          if (news['iconType'] != 'none')
+            Padding(
+              padding: EdgeInsets.only(right: 8.w, top: 2.h),
+              child: CustomPaint(
+                size: Size(12.w, 15.h),
+                painter: _FlameIconPainter(news['iconType']),
+              ),
+            ),
+          // 内容区域
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 标题
+                Text(
+                  news['title'],
+                  style: TextStyle(
+                    color: Color(0xFF3D3D3D),
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w400,
+                    height: 1.54,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: 4.h),
+                // 来源和日期
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${news['source']}${' ' * 100}${news['date']}',
+                        style: TextStyle(
+                          color: Color(0xFFA4A4A4),
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w400,
+                          height: 2.4,
+                        ),
+                        maxLines: 1,
                       ),
                     ),
                   ],
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
-            Row(
-              children: [
-                Expanded(child: _buildRiskItem(state.riskType[0])),
-                SizedBox(width: 8.w),
-                Expanded(child: _buildRiskItem(state.riskType[1])),
-                SizedBox(width: 8.w),
-                Expanded(child: _buildRiskItem(state.riskType[2])),
-              ],
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
-  // 风险类型项
-  Widget _buildRiskItem(Map<String, dynamic> item) {
-    return Container(
-      height: 60.h,
-      decoration: BoxDecoration(
-          color: item['bgColor'],
-          borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(width: 1.w, color: item['borderColor'])),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            item['title'],
-            style: TextStyle(
-              color: item['borderColor'],
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-              height: 1,
-              leadingDistribution: TextLeadingDistribution.even,
-            ),
-          ),
-          SizedBox(height: 7.55.h),
-          Text(
-            "${item['count']}家",
-            style: TextStyle(
-              color: item['borderColor'],
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
-              height: 1.2,
-            ),
           ),
         ],
       ),
     );
   }
+}
 
-  // 底部快捷菜单
-  Widget _buildQuickMenu() {
-    return Wrap(
-      spacing: 10.w,
-      runSpacing: 10.w,
-      children:
-          state.homeItemList.map((element) => _buildMenuItem(element)).toList(),
-    );
-  }
+// 火焰图标绘制器
+class _FlameIconPainter extends CustomPainter {
+  final String iconType;
 
-  // 菜单项
-  Widget _buildMenuItem(Map<String, dynamic> item) {
-    return GestureDetector(
-      onTap: () => _handleMenuItemClick(item['title']),
-      child: Container(
-        width: isPad ? MediaQuery.of(Get.context!).size.width / 2 - (28.w * 2) - (10.w) : 153.w,
-        padding: EdgeInsets.only(bottom: 10.w,top: 10.w),
-        height: 77.w,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.bottomRight,
-              end: Alignment.topLeft,
-              colors: item['bgColor']),
-          borderRadius: BorderRadius.circular(15.r),
-        ),
-        child: Row(
-          // mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              item['image'],
-              width: 32.w,
-              height: 32.w,
-              fit: BoxFit.contain,
-            ),
-            SizedBox(width: 8.w),
-            Text(
-              item['title'],
-              style: TextStyle(
-                color: FYColors.color_000000,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w400,
-                height: 0.8,
-                leadingDistribution: TextLeadingDistribution.even,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  _FlameIconPainter(this.iconType);
 
-  // 处理菜单项点击
-  void _handleMenuItemClick(String title) {
-    switch (title) {
-      case '舆情热点':
-        logic.goHotPot();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+
+    // 根据类型设置颜色
+    switch (iconType) {
+      case 'red':
+        paint.color = Color(0xFFD81E06);
         break;
-      case 'AI问答':
-        logic.goAiQus();
+      case 'green':
+        paint.color = Color(0xFF53D806);
         break;
-      case '我的订阅':
-        logic.goOrder();
+      case 'brown':
+        paint.color = Color(0xFFDD9B7F);
         break;
-      case '安全设置':
-        logic.goSetting();
+      case 'blue':
+        paint.color = Color(0xFFB7C8FE);
+        break;
+      case 'orange':
+        paint.color = Color(0xFFFF8A1D);
         break;
       default:
-        break;
+        paint.color = Color(0xFFD81E06);
     }
+
+    // 绘制火焰形状路径
+    final path = Path();
+    path.moveTo(size.width * 0.798, size.height * 0.295);
+    path.cubicTo(
+      size.width * 0.922, size.height * 0.367,
+      size.width, size.height * 0.482,
+      size.width, size.height * 0.611,
+    );
+    path.cubicTo(
+      size.width * 0.999, size.height * 0.829,
+      size.width * 0.772, size.height * 1.003,
+      size.width * 0.493, size.height,
+    );
+    path.cubicTo(
+      size.width * 0.220, size.height * 0.997,
+      0, size.height * 0.824,
+      0, size.height * 0.609,
+    );
+    path.cubicTo(
+      0, size.height * 0.492,
+      size.width * 0.065, size.height * 0.388,
+      size.width * 0.168, size.height * 0.316,
+    );
+    path.cubicTo(
+      size.width * 0.187, size.height * 0.300,
+      size.width * 0.216, size.height * 0.308,
+      size.width * 0.228, size.height * 0.325,
+    );
+    path.cubicTo(
+      size.width * 0.237, size.height * 0.339,
+      size.width * 0.251, size.height * 0.357,
+      size.width * 0.271, size.height * 0.371,
+    );
+    path.cubicTo(
+      size.width * 0.288, size.height * 0.383,
+      size.width * 0.316, size.height * 0.375,
+      size.width * 0.319, size.height * 0.358,
+    );
+    path.cubicTo(
+      size.width * 0.333, size.height * 0.280,
+      size.width * 0.390, size.height * 0.097,
+      size.width * 0.617, size.height * 0.003,
+    );
+    path.cubicTo(
+      size.width * 0.641, size.height * -0.007,
+      size.width * 0.669, size.height * 0.008,
+      size.width * 0.667, size.height * 0.029,
+    );
+    path.cubicTo(
+      size.width * 0.662, size.height * 0.068,
+      size.width * 0.661, size.height * 0.123,
+      size.width * 0.680, size.height * 0.171,
+    );
+    path.lineTo(size.width * 0.798, size.height * 0.295);
+    path.close();
+
+    canvas.drawPath(path, paint);
   }
 
-  // 清单更新信息
-  Widget _buildListUpdate() {
-    return GestureDetector(
-      onTap: () => logic.goDetailList(),
-      child: Container(
-        padding: EdgeInsets.only(top: 28.w, left: 15.w, bottom: 33.w, right: 12.w),
-        // height: 105.w,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(0xffEEF8FF),
-              Color(0xffCEE8FF),
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-          borderRadius: BorderRadius.circular(15.r),
-        ),
-        child: Row(
-          children: [
-            Image.asset(FYImages.detailList,
-                width: 44.w, height: 44.h, fit: BoxFit.contain),
-            SizedBox(width: 15.w),
-            Text(
-              "实体清单",
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-                color: Color(0xFF222222),
-                height: 0.8,
-                leadingDistribution: TextLeadingDistribution.even,
-              ),
-            ),
-            Expanded(
-              child: Obx(() => Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        state.listTotalCount.value > 0
-                            ? "总数${state.listTotalCount.value}家"
-                            : "总数xxx家", // 默认显示
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF222222),
-                          height: 0.8,
-                          leadingDistribution: TextLeadingDistribution.even,
-                        ),
-                      ),
-                      SizedBox(height: 14.h),
-                      Text(
-                        state.listUpdateTime.value.isNotEmpty
-                            ? "${state.listUpdateTime.value}更新"
-                            : "数据更新中...", // 默认显示
-                        style: TextStyle(
-                          color: Color(0xFF333333),
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                          height: 0.8,
-                          leadingDistribution: TextLeadingDistribution.even,
-                        ),
-                      ),
-                    ],
-                  )),
-            ),
-          ],
-        ),
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// 箭头图标绘制器
+class _ArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Color(0xFF2E90E7).withOpacity(0.6)
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+    path.moveTo(size.width * 0.028, size.height * 0.015);
+    path.cubicTo(
+      size.width * -0.009, size.height * 0.036,
+      size.width * -0.009, size.height * 0.069,
+      size.width * 0.028, size.height * 0.090,
+    );
+    path.lineTo(size.width * 0.769, size.height * 0.500);
+    path.lineTo(size.width * 0.028, size.height * 0.910);
+    path.cubicTo(
+      size.width * -0.009, size.height * 0.931,
+      size.width * -0.009, size.height * 0.964,
+      size.width * 0.028, size.height * 0.985,
+    );
+    path.cubicTo(
+      size.width * 0.065, size.height * 1.005,
+      size.width * 0.125, size.height * 1.005,
+      size.width * 0.163, size.height * 0.985,
+    );
+    path.lineTo(size.width * 0.972, size.height * 0.537);
+    path.cubicTo(
+      size.width * 1.009, size.height * 0.516,
+      size.width * 1.009, size.height * 0.484,
+      size.width * 0.972, size.height * 0.463,
+    );
+    path.lineTo(size.width * 0.163, size.height * 0.015);
+    path.cubicTo(
+      size.width * 0.126, size.height * -0.005,
+      size.width * 0.065, size.height * -0.005,
+      size.width * 0.028, size.height * 0.015,
+    );
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// 首页图标绘制器
+class _HomeIconPainter extends CustomPainter {
+  final bool isActive;
+  _HomeIconPainter(this.isActive);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = isActive ? Color(0xFF3080F9) : Color(0xFFBBBCBE)
+      ..style = PaintingStyle.fill;
+
+    // 绘制房屋图标
+    final path = Path();
+    path.moveTo(size.width * 0.035, size.height * 0.483);
+    path.lineTo(size.width * 0.477, size.height * 0.089);
+    path.lineTo(size.width * 0.501, size.height * 0.071);
+    path.lineTo(size.width * 0.965, size.height * 0.483);
+    path.lineTo(size.width * 0.501, size.height * 0.799);
+    path.lineTo(size.width * 0.035, size.height * 0.483);
+    path.close();
+
+    canvas.drawPath(path, paint);
+
+    // 绘制底部矩形
+    final rect = Path();
+    rect.moveTo(size.width * 0.226, size.height * 0.573);
+    rect.lineTo(size.width * 0.226, size.height * 0.964);
+    path.lineTo(size.width * 0.774, size.height * 0.964);
+    rect.lineTo(size.width * 0.774, size.height * 0.573);
+    rect.close();
+
+    canvas.drawPath(rect, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// 订阅图标绘制器
+class _SubscribeIconPainter extends CustomPainter {
+  final bool isActive;
+  _SubscribeIconPainter(this.isActive);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = isActive ? Color(0xFF3080F9) : Color(0xFFBBBCBE)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(
+        size.width * 0.1,
+        size.height * 0.2,
+        size.width * 0.8,
+        size.height * 0.6,
       ),
+      Radius.circular(4),
+    );
+    canvas.drawRRect(rect, paint);
+
+    // 绘制订阅图标的细节
+    paint.style = PaintingStyle.fill;
+    canvas.drawLine(
+      Offset(size.width * 0.3, size.height * 0.45),
+      Offset(size.width * 0.7, size.height * 0.45),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width * 0.3, size.height * 0.6),
+      Offset(size.width * 0.7, size.height * 0.6),
+      paint,
     );
   }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// 工具图标绘制器
+class _ToolIconPainter extends CustomPainter {
+  final bool isActive;
+  _ToolIconPainter(this.isActive);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = isActive ? Color(0xFF3080F9) : Color(0xFFBBBCBE)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+
+    // 绘制工具箱图标
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(
+        size.width * 0.15,
+        size.height * 0.25,
+        size.width * 0.7,
+        size.height * 0.5,
+      ),
+      Radius.circular(4),
+    );
+    canvas.drawRRect(rect, paint);
+
+    // 绘制手柄
+    final handlePath = Path();
+    handlePath.moveTo(size.width * 0.35, size.height * 0.25);
+    handlePath.quadraticBezierTo(
+      size.width * 0.5,
+      size.height * 0.15,
+      size.width * 0.65,
+      size.height * 0.25,
+    );
+    canvas.drawPath(handlePath, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// 设置图标绘制器
+class _SettingIconPainter extends CustomPainter {
+  final bool isActive;
+  _SettingIconPainter(this.isActive);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = isActive ? Color(0xFF3080F9) : Color(0xFFBBBCBE)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+
+    // 绘制盾牌形状
+    final path = Path();
+    path.moveTo(size.width * 0.5, size.height * 0.1);
+    path.lineTo(size.width * 0.8, size.height * 0.25);
+    path.lineTo(size.width * 0.8, size.height * 0.6);
+    path.cubicTo(
+      size.width * 0.8,
+      size.height * 0.75,
+      size.width * 0.65,
+      size.height * 0.85,
+      size.width * 0.5,
+      size.height * 0.9,
+    );
+    path.cubicTo(
+      size.width * 0.35,
+      size.height * 0.85,
+      size.width * 0.2,
+      size.height * 0.75,
+      size.width * 0.2,
+      size.height * 0.6,
+    );
+    path.lineTo(size.width * 0.2, size.height * 0.25);
+    path.close();
+
+    canvas.drawPath(path, paint);
+
+    // 绘制对勾
+    paint.style = PaintingStyle.fill;
+    final checkPath = Path();
+    checkPath.moveTo(size.width * 0.35, size.height * 0.5);
+    checkPath.lineTo(size.width * 0.45, size.height * 0.6);
+    checkPath.lineTo(size.width * 0.65, size.height * 0.4);
+    canvas.drawPath(checkPath, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
