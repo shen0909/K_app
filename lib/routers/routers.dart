@@ -8,8 +8,6 @@ import 'package:kapp/pages/login/login_view.dart';
 import 'package:kapp/pages/risk/risk_details/risk_details_view.dart';
 import 'package:kapp/pages/risk/risk_view.dart';
 import 'package:kapp/pages/ai_qus/ai_qus_view.dart';
-import 'package:kapp/pages/order/order_view.dart';
-import 'package:kapp/pages/order/order_event_detial/order_event_detial_view.dart';
 import 'package:kapp/pages/setting/feed_back/feed_back_view.dart';
 import 'package:kapp/pages/setting/setting_view.dart';
 import 'package:kapp/pages/setting/use_tutorial/use_tutorial_view.dart';
@@ -67,8 +65,6 @@ class Routers {
     GetPage(name: riskDetails, page: () => RiskDetailsPage()),
     GetPage(name: hotPot, page: () => HotPotPage()),
     GetPage(name: aiQus, page: () => AiQusPage()),
-    GetPage(name: order, page: () => OrderPage()),
-    GetPage(name: orderEventDetail, page: () => OrderEventDetialPage()),
     GetPage(name: setting, page: () => SettingPage()),
     GetPage(name: hotDetails, page: () => HotDetailsView()),
     GetPage(name: userLoginData, page: () => UserLoginDataPage()),
