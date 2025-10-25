@@ -159,9 +159,9 @@ class HomeLogic extends GetxController {
     Get.toNamed(Routers.risk);
   }
 
-  // 去热点页
+  // 去重点态势页
   void goHotPot() {
-    Get.toNamed(Routers.hotPot);
+    Get.toNamed(Routers.hotRecommend);
   }
 
   // 导航到AI问答页面

@@ -3052,4 +3052,80 @@ class ApiService {
     return null;
   }
 
+  /// 获取重点态势新闻列表（新闻_新闻_分页获取列表）
+  Future<Map<String, dynamic>?> getHotRecommendNewsList({
+    required int currentPage,
+    required int pageSize,
+    String? startTime,
+    String? endTime,
+    String? types,
+  }) async {
+    // 获取内层token
+    String? token = await FYSharedPreferenceUtils.getInnerAccessToken();
+    if (token == null || token.isEmpty) {
+      if (kDebugMode) {
+        print('$_tag 获取重点态势新闻列表失败：内层token为空');
+      }
+      return null;
+    }
+
+    // 构造请求参数
+    Map<String, dynamic> commandContent = {
+      "current_page": currentPage,
+      "page_size": pageSize,
+    };
+
+    // 添加可选参数
+    if (startTime != null && startTime.isNotEmpty) {
+      commandContent["start_time"] = startTime;
+    }
+    if (endTime != null && endTime.isNotEmpty) {
+      commandContent["end_time"] = endTime;
+    }
+    if (types != null && types.isNotEmpty) {
+      commandContent["types"] = types;
+    }
+
+    Map<String, dynamic> paramData = {
+      "消息类型": "新闻_新闻_分页获取列表",
+      "当前请求用户UUID": token,
+      "命令具体内容": commandContent
+    };
+
+    dynamic result = await _sendChannelEvent(paramData: paramData);
+
+    if (result != null && result['is_success'] == true &&
+        result['result_string'] != null) {
+      try {
+        // 解析result_string
+        Map<String, dynamic> resultData = jsonDecode(result['result_string']);
+
+        if (resultData['执行结果'] == true && resultData['返回数据'] != null) {
+          return {
+            'code': 10010,
+            'data': resultData['返回数据'],
+          };
+        } else {
+          if (kDebugMode) {
+            print('$_tag 获取重点态势新闻列表失败: ${resultData['返回消息']}');
+          }
+          return {
+            'code': 0,
+            'msg': resultData['返回消息'] ?? '获取数据失败'
+          };
+        }
+      } catch (e) {
+        if (kDebugMode) {
+          print('$_tag 解析重点态势新闻列表响应失败: $e');
+        }
+        return {'code': 0, 'msg': '解析响应失败: $e'};
+      }
+    } else {
+      if (kDebugMode) {
+        print('$_tag 获取重点态势新闻列表失败: ${result?['error_message'] ?? '未知错误'}');
+      }
+      return {'code': 0, 'msg': result?['error_message'] ?? '获取数据失败'};
+    }
+  }
+
 }

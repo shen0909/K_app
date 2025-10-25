@@ -20,6 +20,7 @@ import 'package:kapp/pages/pattern_lock/pattern_lock_view.dart';
 import 'package:kapp/pages/setting/user_analysis/user_analysis_view.dart';
 import 'package:kapp/pages/banner_content/banner_content_view.dart';
 import 'package:kapp/pages/main_tab/main_tab_view.dart';
+import 'package:kapp/pages/hot_recommend/hot_recommend_view.dart';
 import '../pages/login/lock_method_selection/lock_method_selection_view.dart';
 import '../pages/setting/permission_request/permission_request_view.dart';
 import '../pages/setting/role_manager/role_manager_view.dart';
@@ -56,6 +57,7 @@ class Routers {
   static const String fingerprintAuth = '/fingerprint_auth';
   static const String webView = '/webview';
   static const String bannerContent = '/banner_content';
+  static const String hotRecommend = '/hot_recommend';
 
   static final List<GetPage> pages = [
     // GetPage(name: splash, page: () => SplashPage()),
@@ -85,5 +87,6 @@ class Routers {
     GetPage(name: userAnalysis, page: () => UserAnalysisPage()),
     GetPage(name: webView, page: () => FYWebView()),
     GetPage(name: bannerContent, page: () => BannerContentPage()),
+    GetPage(name: hotRecommend, page: () => HotRecommendPage()),
   ];
 }
