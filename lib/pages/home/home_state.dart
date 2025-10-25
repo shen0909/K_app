@@ -2,6 +2,7 @@ import 'package:kapp/styles/colors.dart';
 import 'package:kapp/styles/image_resource.dart';
 import 'package:get/get.dart';
 import '../../models/banner_models.dart';
+import '../../models/hot_news_model.dart';
 
 class HomeState {
   // 观察日期
@@ -21,13 +22,16 @@ class HomeState {
 
   final riskType = <Map<String, dynamic>>[].obs;
   List<Map<String, dynamic>> homeItemList = [];
-  
+
   // 轮播图当前索引
   final RxInt currentBannerIndex = 0.obs;
 
   // 从接口获取的banner数据
   final bannerList = <BannerModels>[].obs;
-  
+
+  // 热点新闻列表
+  final hotNewsList = <HotNewsModel>[].obs;
+
   final RxBool isBannerTouching = false.obs; //是否触摸轮播图
 
   HomeState() {

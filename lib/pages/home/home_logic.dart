@@ -10,6 +10,7 @@ import '../../cache/cache_config.dart';
 import '../../utils/dialog_utils.dart';
 import '../../cache/business_cache_service.dart';
 import '../../models/banner_models.dart';
+import '../../models/hot_news_model.dart';
 import 'home_state.dart';
 
 class HomeLogic extends GetxController {
@@ -29,9 +30,25 @@ class HomeLogic extends GetxController {
 
   Future<void> onReady() async {
     super.onReady();
-    await getBannerData(); // 获取轮播图数据（优先缓存，后台更新）
-    // 启动自动轮播
-    _startAutoPlay();
+    // 显示 loading
+    DialogUtils.showLoading('加载中...');
+
+    try {
+      // 并发请求轮播图和热点新闻
+      await Future.wait([
+        getBannerData(), // 获取轮播图数据（优先缓存，后台更新）
+        getHotNewsData(), // 获取热点新闻数据
+      ]);
+    } catch (e) {
+      if (kDebugMode) {
+        print('❌ 加载首页数据出错: $e');
+      }
+    } finally {
+      // 关闭 loading
+      DialogUtils.hideLoading();
+      // 启动自动轮播
+      _startAutoPlay();
+    }
   }
 
   @override
@@ -407,6 +424,64 @@ class HomeLogic extends GetxController {
         print("❌ 更新轮播图缓存失败: $e");
       }
     }
+  }
+
+  /// 获取热点新闻数据
+  Future<void> getHotNewsData() async {
+    try {
+      if (kDebugMode) {
+        print("🔄 开始获取热点新闻数据");
+      }
+
+      final result = await ApiService().getHotNewsList();
+      if (result != null && result['执行结果'] == true) {
+        final newsData = result['返回数据'];
+        if (newsData != null && newsData is List) {
+          // 处理热点新闻数据
+          _processHotNewsData(newsData);
+          if (kDebugMode) {
+            print("✅ 热点新闻数据获取完成");
+          }
+        }
+      } else {
+        if (kDebugMode) {
+          print("⚠️ 热点新闻数据获取失败");
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print("❌ 获取热点新闻数据出错: $e");
+      }
+    }
+  }
+
+  /// 处理热点新闻数据
+  void _processHotNewsData(dynamic newsData) {
+    try {
+      if (newsData != null && newsData is List) {
+        List<HotNewsModel> newsList = newsData
+            .map<HotNewsModel>((item) => HotNewsModel.fromJson(item))
+            .toList();
+
+        // 更新UI
+        state.hotNewsList.assignAll(newsList);
+
+        if (kDebugMode) {
+          print("✅ 成功处理${newsList.length}条热点新闻数据");
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print("❌ 处理热点新闻数据失败: $e");
+      }
+    }
+  }
+
+  goToHotDetails(HotNewsModel news) {
+    Get.toNamed(Routers.hotDetails, arguments: {
+      'newsId': news.uuid,
+      'title': news.title
+    });
   }
 
   // ==================== 以下方法已弃用（首页数据相关）====================
