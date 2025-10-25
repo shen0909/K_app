@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:kapp/https/api_service.dart';
 import 'package:kapp/models/hot_recommend_news.dart';
 import 'package:kapp/routers/routers.dart';
+import 'package:kapp/utils/dialog_utils.dart';
 import 'hot_recommend_state.dart';
 
 class HotRecommendLogic extends GetxController {
@@ -16,6 +17,7 @@ class HotRecommendLogic extends GetxController {
 
   /// 加载新闻数据
   Future<void> loadNewsData({bool isRefresh = false}) async {
+    DialogUtils.showLoading();
     if (isRefresh) {
       state.currentPage.value = 1;
       state.hasMoreData.value = true;
@@ -77,6 +79,7 @@ class HotRecommendLogic extends GetxController {
     } finally {
       state.isLoading.value = false;
       state.isLoadingMore.value = false;
+      DialogUtils.hideLoading();
     }
   }
 
