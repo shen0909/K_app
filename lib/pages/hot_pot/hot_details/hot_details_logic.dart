@@ -60,8 +60,6 @@ class HotDetailsLogic extends GetxController {
           print('开始转换NewsDetail对象');
           state.newsDetailData.value = NewsDetail.fromJson(result['data']);
           print('NewsDetail对象转换成功');
-          // 获取新闻详情成功后，自动获取影响企业数据
-          await fetchEffectCompanyData();
         } catch (conversionError) {
           // 捕获数据转换错误
           print('数据转换错误: $conversionError');
@@ -96,84 +94,6 @@ class HotDetailsLogic extends GetxController {
   // 切换标签页
   void changeTab(int index) {
     state.activeTabIndex.value = index;
-  }
-
-  /// 获取新闻影响企业数据
-  Future<void> fetchEffectCompanyData({bool isRefresh = false}) async {
-    if (state.newsId.value.isEmpty) {
-      print('新闻ID为空，无法获取影响企业数据');
-      return;
-    }
-
-    if (isRefresh) {
-      // 刷新时重置分页状态
-      state.effectCompanyCurrentPage.value = 1;
-      state.effectCompanyList.clear();
-      state.hasMoreEffectCompany.value = true;
-    }
-
-    if (state.isLoadingEffectCompany.value || !state.hasMoreEffectCompany.value) {
-      return;
-    }
-
-    state.isLoadingEffectCompany.value = true;
-    state.effectCompanyErrorMessage.value = '';
-
-    try {
-      print('正在获取新闻影响企业数据，页码: ${state.effectCompanyCurrentPage.value}');
-      
-      final result = await ApiService().getNewsEffectCompany(
-        newsUuid: state.newsId.value,
-        currentPage: state.effectCompanyCurrentPage.value,
-        pageSize: state.effectCompanyPageSize.value,
-        // effectType: null, // 暂时不传影响类型，获取所有类型
-      );
-      if (result != null && result['code'] == 10010 && result['data'] != null) {
-        final responseData = result['data'];
-        
-        try {
-          if (responseData is List) {
-            // 直接处理列表数据
-            List<EffectCompany> effectCompanies = responseData
-                .map((element) => EffectCompany.fromJson(element))
-                .toList();
-            
-            if (isRefresh) {
-              state.effectCompanyList.clear();
-            }
-            
-            // 添加新的企业数据
-            state.effectCompanyList.addAll(effectCompanies);
-            state.effectCompanyTotalCount.value = effectCompanies.length;
-            state.hasMoreEffectCompany.value = false;
-            
-            print('成功获取影响企业数据，总数: ${effectCompanies.length}, 当前列表长度: ${state.effectCompanyList.length}');
-          }
-        } catch (e) {
-          print('解析影响企业数据失败: $e');
-          state.effectCompanyErrorMessage.value = '数据解析失败';
-        }
-      } else {
-        print('获取影响企业数据失败: ${result?['msg'] ?? '未知错误'}');
-        state.effectCompanyErrorMessage.value = result?['msg'] ?? '获取数据失败';
-      }
-    } catch (e) {
-      print('获取影响企业数据异常: $e');
-      state.effectCompanyErrorMessage.value = '网络异常，请重试';
-    } finally {
-      state.isLoadingEffectCompany.value = false;
-    }
-  }
-
-  /// 加载更多影响企业数据（新接口没有分页，此方法保留但不再使用）
-  Future<void> loadMoreEffectCompanyData() async {
-    // 新接口返回所有数据，不需要分页加载
-    print('新接口不支持分页加载，所有数据已在首次请求中返回');
-  }
-
-  /// 刷新影响企业数据
-  Future<void> refreshEffectCompanyData() async {
-    await fetchEffectCompanyData(isRefresh: true);
   }
 
   /// 导出舆情热点新闻报告

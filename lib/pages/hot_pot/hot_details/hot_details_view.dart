@@ -7,6 +7,7 @@ import 'package:kapp/styles/colors.dart';
 import 'package:kapp/styles/image_resource.dart';
 import 'package:kapp/pages/hot_pot/hot_details/hot_details_logic.dart';
 import 'package:kapp/pages/hot_pot/hot_details/hot_details_state.dart';
+import 'package:kapp/styles/text_styles.dart';
 import 'package:kapp/utils/dialog_utils.dart';
 import 'package:kapp/widgets/widgets.dart';
 
@@ -112,7 +113,6 @@ class HotDetailsView extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _buildHeader(),
-                  _buildEntityInfo(), // 新增实体信息区域
                   _buildTabBar(),
                   _buildTabContentForScrollView(), // 使用适合SingleChildScrollView的内容构建方法
                 ],
@@ -159,30 +159,6 @@ class HotDetailsView extends StatelessWidget {
             ),
           ),
           SizedBox(height: 12.w),
-          // 关键词标签 - 只在有关键词时显示
-          if (detail.googleKeyword.isNotEmpty) ...[
-            Wrap(
-              spacing: 8.w,
-              runSpacing: 8.w,
-              children: detail.googleKeyword.split(',').map((keyword) {
-                return Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                  decoration: BoxDecoration(
-                    color: Color(0xFFE8F0FF),
-                    borderRadius: BorderRadius.circular(4.r),
-                  ),
-                  child: Text(
-                    keyword.trim(),
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: Color(0xFF3361FE),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-            SizedBox(height: 12.w),
-          ],
           // 摘要内容
           Text(
             detail.summary,
@@ -192,6 +168,44 @@ class HotDetailsView extends StatelessWidget {
               height: 1.5,
             ),
           ),
+          // 关键词标签 - 只在有关键词时显示
+          if (detail.googleKeyword.isNotEmpty) ...[
+            SizedBox(height: 28.w),
+            Row(
+              children: [
+                SizedBox(
+                  width: 65.w,
+                  child: Text('关键词:',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14.sp,
+                      color: FYColors.color_1A1A1A,
+                    ),),
+                ),
+                Wrap(
+                  spacing: 8.w,
+                  runSpacing: 8.w,
+                  children: detail.googleKeyword.split(',').map((keyword) {
+                    return Container(
+                      padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 3.w),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFB7C8FE),
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                      child: Text(
+                        keyword.trim(),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14.sp,
+                          color: Color(0xFF3D3D3D),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ]
         ],
       ),
     );
@@ -217,12 +231,7 @@ class HotDetailsView extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
       padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Color(0xFFF9F9F9),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -260,26 +269,38 @@ class HotDetailsView extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '$label：',
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: Color(0xFF666666),
-            fontWeight: FontWeight.w500,
+        Padding(
+          padding: const EdgeInsets.only(right: 8.0),
+          child: Text(
+            '$label：',
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: FYColors.color_1A1A1A,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
-        values.
         Expanded(
-          child: Container(
-            color: Color(0xffF1F1F1),
-            child: Text(
-              values.join('、'),
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Color(0xFF1A1A1A),
-                height: 1.5,
-              ),
-            ),
+          child: Wrap(
+            spacing: 3.w, // 子项之间的水平间距
+            runSpacing: 6.w,
+            children: values.map((value) {
+              return Container(
+                decoration: BoxDecoration(
+                  color: Color(0xffF1F1F1), // 您要的背景色
+                  borderRadius: BorderRadius.all(Radius.circular(5.w))
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.w),
+                child: Text(
+                  value, // 显示单个列表项
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Color(0xFF1A1A1A),
+                    height: 1.5,
+                  ),
+                ),
+              );
+            }).toList(), // 转换为 Widget 列表
           ),
         ),
       ],
@@ -351,7 +372,6 @@ class HotDetailsView extends StatelessWidget {
       if (detail == null) {
         return const SizedBox.shrink();
       }
-
       switch (index) {
         case 0:
           // 推荐理由
@@ -365,33 +385,19 @@ class HotDetailsView extends StatelessWidget {
               children: [
                 // 推荐理由
                 if (detail.recommend.isNotEmpty) ...[
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(16.w),
-                    decoration: BoxDecoration(
-                      color: Color(0xFFFFF9E6),
-                      borderRadius: BorderRadius.circular(8.r),
-                      border: Border.all(
-                        color: Color(0xFFFFC107),
-                        width: 1,
-                      ),
-                    ),
-                    child: Text(
-                      detail.recommend,
-                      style: TextStyle(
+                  Text(
+                    detail.recommend,
+                    style: TextStyle(
                         fontSize: 14.sp,
-                        color: Color(0xFF666666),
-                        height: 1.5,
-                      ),
-                    ),
+                        color: FYColors.color_1A1A1A,
+                        fontWeight: FontWeight.w400),
                   ),
-                  SizedBox(height: 16.w),
                 ],
               ],
             ),
           );
         case 1:
-          if (detail.originContent.isEmpty &&
+          if (detail.originContent.isEmpty ||
               detail.translatedContent.isEmpty) {
             return _buildEmptyContent();
           }
@@ -400,61 +406,46 @@ class HotDetailsView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  margin: EdgeInsets.only(bottom: 16.w),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF0F5FF),
-                    borderRadius: BorderRadius.circular(4.r),
-                    border: Border.all(color: const Color(0xFF3362FE)),
+                if (detail.originContent.isNotEmpty) ...[
+                  Text('原文',style: TextStyle(
+                    color: FYColors.color_1A1A1A,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                  )),
+                  SizedBox(height: 12.w),
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      detail.originContent,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: Color(0xff3D3D3D),
+                        height: 1.5,
+                      ),
+                    ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children:
-                        List.generate(state.translateTabs.length, (index) {
-                      return translateTap(index);
-                    }),
+                ],
+                if (detail.translatedContent.isNotEmpty) ...[
+                  Text('译文',style: TextStyle(
+                    color: FYColors.color_1A1A1A,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                  )),
+                  SizedBox(height: 12.w),
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      detail.translatedContent,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: Color(0xff3D3D3D),
+                        height: 1.5,
+                      ),
+                    ),
                   ),
-                ),
-                // 显示选择的内容
-                Obx(() {
-                  if (state.activeTranslateIndex.value == 0) {
-                    // 原文
-                    return Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: FYColors.color_F5F5F5,
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        detail.originContent,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: FYColors.color_A6A6A6,
-                          height: 1.5,
-                        ),
-                      ),
-                    );
-                  } else {
-                    return Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: FYColors.color_F9F9F9,
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        detail.translatedContent,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: FYColors.color_A6A6A6,
-                          height: 1.5,
-                        ),
-                      ),
-                    );
-                  }
-                }),
-                SizedBox(height: 35.w),
+                ]
               ],
             ),
           );
@@ -468,21 +459,15 @@ class HotDetailsView extends StatelessWidget {
           if (detail.sourceUrl.isEmpty) {
             return _buildEmptyContent();
           }
-          return Padding(
-            padding: EdgeInsets.only(top: 12.w, right: 16.w, left: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: 24.w),
-                Text(
-                  detail.sourceUrl,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: FYColors.color_1A1A1A,
-                    height: 1.5,
-                  ),
-                ),
-              ],
+          return Container(
+            padding: EdgeInsets.all(16.w),
+            child: Text(
+              detail.sourceUrl,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: FYColors.color_1A1A1A,
+                height: 1.5,
+              ),
             ),
           );
 
