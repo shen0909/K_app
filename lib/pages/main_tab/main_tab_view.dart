@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:kapp/pages/ai_qus/ai_qus_view.dart';
 import 'package:kapp/pages/home/home_view.dart';
-import 'package:kapp/pages/order/order_view.dart';
 import 'package:kapp/pages/setting/setting_view.dart';
 import 'main_tab_logic.dart';
 
@@ -16,7 +15,7 @@ class MainTabPage extends StatelessWidget {
 
   final List<Widget Function()> _pageBuilders = [
     () => HomePage(),
-    () => OrderPage(),
+    () => Container(),
     () => AiQusPage(),
     () => SettingPage(),
   ];

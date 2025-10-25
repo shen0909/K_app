@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kapp/main.dart';
 import 'package:kapp/styles/colors.dart';
 import 'package:kapp/styles/image_resource.dart';
+import '../../models/hot_news_model.dart';
 import 'home_logic.dart';
 import 'home_state.dart';
 
@@ -318,128 +319,126 @@ class HomePage extends StatelessWidget {
 
   // 新闻列表
   Widget _buildNewsList() {
-    // 模拟新闻数据
-    final List<Map<String, dynamic>> newsList = [
-      {
-        'iconType': 'red', // 红色火焰
-        'title': '美国政府限制英伟达向中国出口H20芯片',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'orange', // 橙色火焰
-        'title': '美加速生产新型B61-13核炸弹',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'green', // 绿色火焰
-        'title': '韩国推出230亿美元芯片支持计划',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'brown', // 棕色火焰
-        'title': '特朗普发布行政令，推动美军优先采购商业航空…',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'blue', // 蓝色火焰
-        'title': '美韩联手打造下一代军用无人机',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'none',
-        'title': '美国政府限制英伟达向中国出口H20芯片',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'none',
-        'title': '美加速生产新型B61-13核炸弹',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-      {
-        'iconType': 'none',
-        'title': '韩国推出230亿美元芯片支持计划',
-        'source': '路透社',
-        'date': '2025年10月11日'
-      },
-    ];
+    return Obx(() {
+      if (state.hotNewsList.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 40.h),
+            child: Text(
+              '暂无热点新闻',
+              style: TextStyle(
+                color: Color(0xFFA4A4A4),
+                fontSize: 14.sp,
+              ),
+            ),
+          ),
+        );
+      }
 
-    return Column(
-      children: newsList.map((news) => _buildNewsItem(news)).toList(),
-    );
+      return Column(
+        children: state.hotNewsList.asMap().entries.map((entry) {
+          int index = entry.key;
+          var news = entry.value;
+          // 根据索引分配火焰图标类型，前5条显示火焰图标
+          String iconType = 'none';
+          if (index < 5) {
+            iconType = ['red', 'orange', 'green', 'brown', 'blue'][index];
+          }
+          return _buildNewsItem(news, iconType);
+        }).toList(),
+      );
+    });
   }
 
   // 新闻条目
-  Widget _buildNewsItem(Map<String, dynamic> news) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 14.h),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: Color(0xFFD8D8D8),
-            width: 1,
-          ),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 火焰图标
-          if (news['iconType'] != 'none')
-            Padding(
-              padding: EdgeInsets.only(right: 8.w, top: 2.h),
-              child: CustomPaint(
-                size: Size(12.w, 15.h),
-                painter: _FlameIconPainter(news['iconType']),
-              ),
-            ),
-          // 内容区域
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // 标题
-                Text(
-                  news['title'],
-                  style: TextStyle(
-                    color: Color(0xFF3D3D3D),
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w400,
-                    height: 1.54,
+  Widget _buildNewsItem(HotNewsModel news, String iconType) {
+    return Obx(() {
+      // 检查当前新闻是否已读
+      bool isRead = state.isNewsRead(news.uuid);
+
+      return GestureDetector(
+        onTap: () => logic.goToHotDetails(news),
+        child: Stack(
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 14.h),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: Color(0xFFD8D8D8),
+                    width: 1.w,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 4.h),
-                // 来源和日期
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${news['source']}${' ' * 100}${news['date']}',
-                        style: TextStyle(
-                          color: Color(0xFFA4A4A4),
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w400,
-                          height: 2.4,
-                        ),
-                        maxLines: 1,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 火焰图标
+                  if (iconType != 'none')
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.w, top: 2.h),
+                      child: CustomPaint(
+                        size: Size(12.w, 15.h),
+                        painter: _FlameIconPainter(iconType),
                       ),
                     ),
-                  ],
-                ),
-              ],
+                  // 内容区域
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // 标题
+                        Text(
+                          news.title,
+                          style: TextStyle(
+                            // 已读状态使用较浅的颜色
+                            color:
+                                isRead ? Color(0xFFA6A6A6) : Color(0xFF3D3D3D),
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w400,
+                            height: 1.54,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: 4.h),
+                        // 来源和日期
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${news.medium}${' ' * 100}${news.publishTime}',
+                                style: TextStyle(
+                                  color: Color(0xFFA4A4A4),
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.w400,
+                                  height: 2.4,
+                                ),
+                                maxLines: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+            if(isRead)
+              Positioned(
+                right: 0,
+                child: Image.asset(
+                  FYImages.hotIsRead,
+                  width: 64.w,
+                  height: 64.w,
+                  fit: BoxFit.fitWidth,
+                ),
+              )
+          ],
+        ),
+      );
+    });
   }
 }
 

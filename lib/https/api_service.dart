@@ -1030,9 +1030,8 @@ class ApiService {
 
     // 构造请求参数
     Map<String, dynamic> paramData = {
-      "消息类型": "舆情热点_新闻_获取新闻详细",
+      "消息类型": "新闻_新闻_获取新闻详细",
       "当前请求用户UUID": token,
-      "服务类型": 0,
       "命令具体内容": {
         "uuid": newsId,
       }
@@ -1044,27 +1043,21 @@ class ApiService {
         result['result_string'] != null) {
       try {
         Map<String, dynamic> resultString = jsonDecode(result['result_string']);
-        Map<String, dynamic> resultData = resultString["返回数据"] ?? [];
+        Map<String, dynamic> resultData = resultString["返回数据"] ?? {};
 
+        // 直接返回接口数据，保持字段名与接口一致
         Map<String, dynamic> transformedData = {
-          'news_id': resultData['news_id'] ?? newsId,
-          'news_title': resultData['news_title'] ?? '',
-          'news_type': resultData['news_type'] ?? '舆情热点',
-          'news_medium': resultData['news_medium'] ?? '',
+          'uuid': resultData['uuid'] ?? newsId,
+          'title': resultData['title'] ?? '',
+          'medium': resultData['medium'] ?? '',
           'google_keyword': resultData['google_keyword'] ?? '',
+          'summary': resultData['summary'] ?? '',
+          'recommend': resultData['recommend'] ?? '',
+          'source_url': resultData['source_url'] ?? '',
+          'entity': resultData['entity'] ?? {},
+          'origin_content': resultData['origin_content'] ?? '',
+          'translated_content': resultData['translated_content'] ?? '',
           'publish_time': resultData['publish_time'] ?? '',
-          'news_summary': resultData['news_summary'] ?? '',
-          'region': resultData['region'] ?? '',
-          'risk_analysis': resultData['risk_analysis'] ?? '',
-          'news_source_url': resultData['news_source_url'] ?? '',
-          'origin_context': resultData['origin_context'] ?? '',
-          'translated_context': resultData['translated_context'] ?? '', // 使用摘要作为译文
-          'publish_authors': resultData['publish_authors'] ?? '',
-          'future_progression': resultData['future_progression'] ?? '',
-          'relevant_news': resultData['relevant_news'] ?? '',
-          'decision_suggestion': resultData['decision_suggestion'] ?? '',
-          'effect': resultData['effect'] ?? '',
-          'risk_measure': resultData['risk_measure'] ?? '',
         };
 
         return {
@@ -2548,6 +2541,40 @@ class ApiService {
       } catch (e) {
         if (kDebugMode) {
           print('$_tag 解析获取事件最新动态响应失败: $e');
+        }
+      }
+    }
+
+    return null;
+  }
+
+  /// 获取热点新闻列表
+  Future<Map<String, dynamic>?> getHotNewsList() async {
+    // 获取内层token
+    String? token = await FYSharedPreferenceUtils.getInnerAccessToken();
+    if (token == null || token.isEmpty) {
+      if (kDebugMode) {
+        print('$_tag 获取热点新闻失败：内层token为空');
+      }
+      return null;
+    }
+
+    // 构造请求参数
+    Map<String, dynamic> paramData = {
+      "消息类型": "新闻_新闻_获取热点新闻",
+      "当前请求用户UUID": token,
+      "命令具体内容": {}
+    };
+
+    dynamic result = await _sendChannelEvent(paramData: paramData);
+    if (result != null && result['is_success'] == true && result['result_string'] != null) {
+      try {
+        // 解析result_string
+        Map<String, dynamic> resultData = jsonDecode(result['result_string']);
+        return resultData;
+      } catch (e) {
+        if (kDebugMode) {
+          print('$_tag 解析获取热点新闻响应失败: $e');
         }
       }
     }

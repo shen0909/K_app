@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:kapp/https/api_service.dart';
 import 'package:kapp/routers/routers.dart';
 import 'dart:async';
+import 'dart:convert';
 import 'package:kapp/services/token_keep_alive_service.dart';
 import 'package:kapp/utils/shared_prefer.dart';
 import 'package:flutter/foundation.dart';
@@ -10,6 +11,7 @@ import '../../cache/cache_config.dart';
 import '../../utils/dialog_utils.dart';
 import '../../cache/business_cache_service.dart';
 import '../../models/banner_models.dart';
+import '../../models/hot_news_model.dart';
 import 'home_state.dart';
 
 class HomeLogic extends GetxController {
@@ -19,19 +21,40 @@ class HomeLogic extends GetxController {
   Timer? _debounceTimer; // 防抖定时器
   bool _isAnimating = false; // 是否正在执行动画
 
+  // 本地存储键 - 已读新闻ID列表
+  static const String _readNewsKey = 'home_read_news_ids';
+
   @override
   void onInit() {
     super.onInit();
     pageController = PageController();
+    // 加载本地已读状态
+    _loadLocalReadNewsIds();
     // 启动Token保活服务
     // _startTokenKeepAlive();
   }
 
   Future<void> onReady() async {
     super.onReady();
-    await getBannerData(); // 获取轮播图数据（优先缓存，后台更新）
-    // 启动自动轮播
-    _startAutoPlay();
+    // 显示 loading
+    DialogUtils.showLoading('加载中...');
+
+    try {
+      // 并发请求轮播图和热点新闻
+      await Future.wait([
+        getBannerData(), // 获取轮播图数据（优先缓存，后台更新）
+        getHotNewsData(), // 获取热点新闻数据
+      ]);
+    } catch (e) {
+      if (kDebugMode) {
+        print('❌ 加载首页数据出错: $e');
+      }
+    } finally {
+      // 关闭 loading
+      DialogUtils.hideLoading();
+      // 启动自动轮播
+      _startAutoPlay();
+    }
   }
 
   @override
@@ -407,6 +430,107 @@ class HomeLogic extends GetxController {
         print("❌ 更新轮播图缓存失败: $e");
       }
     }
+  }
+
+  /// 获取热点新闻数据
+  Future<void> getHotNewsData() async {
+    try {
+      if (kDebugMode) {
+        print("🔄 开始获取热点新闻数据");
+      }
+
+      final result = await ApiService().getHotNewsList();
+      if (result != null && result['执行结果'] == true) {
+        final newsData = result['返回数据'];
+        if (newsData != null && newsData is List) {
+          // 处理热点新闻数据
+          _processHotNewsData(newsData);
+          if (kDebugMode) {
+            print("✅ 热点新闻数据获取完成");
+          }
+        }
+      } else {
+        if (kDebugMode) {
+          print("⚠️ 热点新闻数据获取失败");
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print("❌ 获取热点新闻数据出错: $e");
+      }
+    }
+  }
+
+  /// 处理热点新闻数据
+  void _processHotNewsData(dynamic newsData) {
+    try {
+      if (newsData != null && newsData is List) {
+        List<HotNewsModel> newsList = newsData
+            .map<HotNewsModel>((item) => HotNewsModel.fromJson(item))
+            .toList();
+
+        // 更新UI
+        state.hotNewsList.assignAll(newsList);
+
+        if (kDebugMode) {
+          print("✅ 成功处理${newsList.length}条热点新闻数据");
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print("❌ 处理热点新闻数据失败: $e");
+      }
+    }
+  }
+
+  /// 加载本地已读新闻ID
+  Future<void> _loadLocalReadNewsIds() async {
+    try {
+      final readNewsString = FYSharedPreferenceUtils.getString(_readNewsKey);
+      if (readNewsString.isNotEmpty) {
+        final List<dynamic> readNewsList = json.decode(readNewsString);
+        final Set<String> readNewsIds = readNewsList.map((id) => id.toString()).toSet();
+        state.localReadNewsIds.addAll(readNewsIds);
+        if (kDebugMode) {
+          print('从本地存储加载已读新闻ID: ${readNewsIds.length}条');
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('加载已读新闻状态失败: $e');
+      }
+    }
+  }
+
+  /// 保存本地已读新闻ID到本地存储
+  Future<void> _saveLocalReadNewsIds() async {
+    try {
+      final readNewsList = state.localReadNewsIds.toList();
+      await FYSharedPreferenceUtils.setString(_readNewsKey, json.encode(readNewsList));
+      if (kDebugMode) {
+        print('保存本地已读新闻ID: ${readNewsList.length}条');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('保存已读新闻状态失败: $e');
+      }
+    }
+  }
+
+  /// 跳转到热点详情页
+  void goToHotDetails(HotNewsModel news) {
+    // 立即标记为已读（本地状态，用于即时UI反馈）
+    state.markNewsAsRead(news.uuid);
+    // 保存到本地存储
+    _saveLocalReadNewsIds();
+    if (kDebugMode) {
+      print('标记新闻为已读并导航: ${news.uuid} - ${news.title}');
+    }
+    // 导航到详情页面并传递newsId
+    Get.toNamed(Routers.hotDetails, arguments: {
+      'newsId': news.uuid,
+      'title': news.title
+    });
   }
 
   // ==================== 以下方法已弃用（首页数据相关）====================
